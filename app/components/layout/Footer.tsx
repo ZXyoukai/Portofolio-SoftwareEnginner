@@ -104,14 +104,15 @@ export default function Footer() {
               Connect
             </p>
             <div className="flex gap-3">
+              {/* Social icon buttons — square, no border; hover shifts background */}
               <a
                 href={`mailto:${EMAIL}`}
                 aria-label="Email"
                 className={cn(
-                  "w-9 h-9 rounded-lg flex items-center justify-center",
-                  "bg-[var(--bg-base)] border border-[var(--border)]",
-                  "hover:border-[var(--accent)]/50 hover:text-[var(--accent)]",
-                  "text-[var(--fg-muted)] transition-all duration-200",
+                  "w-9 h-9 flex items-center justify-center",
+                  "bg-[var(--bg-card)] text-[var(--fg-muted)]",
+                  "hover:bg-[var(--accent)]/10 hover:text-[var(--accent)]",
+                  "transition-colors duration-200",
                   "focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
                 )}
               >
@@ -124,10 +125,10 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn (opens in new tab)"
                 className={cn(
-                  "w-9 h-9 rounded-lg flex items-center justify-center",
-                  "bg-[var(--bg-base)] border border-[var(--border)]",
-                  "hover:border-[var(--accent)]/50 hover:text-[var(--accent)]",
-                  "text-[var(--fg-muted)] transition-all duration-200",
+                  "w-9 h-9 flex items-center justify-center",
+                  "bg-[var(--bg-card)] text-[var(--fg-muted)]",
+                  "hover:bg-[var(--accent)]/10 hover:text-[var(--accent)]",
+                  "transition-colors duration-200",
                   "focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
                 )}
               >
@@ -140,10 +141,10 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="GitHub (opens in new tab)"
                 className={cn(
-                  "w-9 h-9 rounded-lg flex items-center justify-center",
-                  "bg-[var(--bg-base)] border border-[var(--border)]",
-                  "hover:border-[var(--accent)]/50 hover:text-[var(--accent)]",
-                  "text-[var(--fg-muted)] transition-all duration-200",
+                  "w-9 h-9 flex items-center justify-center",
+                  "bg-[var(--bg-card)] text-[var(--fg-muted)]",
+                  "hover:bg-[var(--accent)]/10 hover:text-[var(--accent)]",
+                  "transition-colors duration-200",
                   "focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
                 )}
               >

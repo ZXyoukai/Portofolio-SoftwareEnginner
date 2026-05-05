@@ -46,13 +46,13 @@ export default function About() {
           {/* ── Left: Avatar + Metrics ────────────────────────────────── */}
           <div className="flex flex-col gap-8">
 
-            {/* Avatar placeholder */}
+            {/* Avatar — square, no border; corner accent makes the frame */}
             <div className="flex justify-center lg:justify-start">
               <div
                 aria-label="Profile photo placeholder"
                 className={cn(
-                  "relative w-48 h-48 sm:w-56 sm:h-56 rounded-2xl",
-                  "bg-[var(--bg-card)] border-2 border-[var(--border)]",
+                  "relative w-48 h-48 sm:w-56 sm:h-56",
+                  "bg-[var(--bg-card)]",
                   "flex items-center justify-center overflow-hidden"
                 )}
               >
@@ -60,23 +60,28 @@ export default function About() {
                 <span className="text-5xl font-bold font-mono text-[var(--accent)] select-none">
                   DGF
                 </span>
-                {/* Accent corner decoration */}
+                {/* Bottom-right corner accent — replaces the border frame */}
                 <div
                   aria-hidden="true"
-                  className="absolute bottom-0 right-0 w-16 h-16 bg-[var(--accent)] opacity-10 rounded-tl-2xl"
+                  className="absolute bottom-0 right-0 w-20 h-20 bg-[var(--accent)] opacity-15"
+                />
+                {/* Top-left corner accent — creates a visual frame without a full border */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 w-8 h-8 bg-[var(--accent)] opacity-10"
                 />
               </div>
             </div>
 
-            {/* Metrics grid */}
+            {/* Metrics grid — left accent stripe, square corners */}
             <div className="grid grid-cols-2 gap-4">
               {metricEntries.map(({ key, icon: Icon }) => (
                 <article
                   key={key}
                   className={cn(
-                    "flex flex-col gap-1 p-4 rounded-xl",
-                    "bg-[var(--bg-card)] border border-[var(--border)]",
-                    "hover:border-[var(--accent)]/40 transition-colors duration-200"
+                    "flex flex-col gap-1 p-4",
+                    "bg-[var(--bg-card)] border-l-2 border-[var(--accent)]/30",
+                    "hover:border-[var(--accent)] transition-colors duration-200"
                   )}
                 >
                   <Icon size={18} className="text-[var(--accent)]" aria-hidden="true" />
@@ -126,13 +131,13 @@ export default function About() {
               </ul>
             </div>
 
-            {/* Contact quick links */}
+            {/* Contact quick links — underline style, no box border */}
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href="mailto:domingosfrancos@outlook.com"
                 className={cn(
-                  "inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium",
-                  "border border-[var(--border)] text-[var(--fg-muted)]",
+                  "inline-flex items-center gap-2 px-4 py-2 text-sm font-medium",
+                  "border-b border-[var(--border)] text-[var(--fg-muted)]",
                   "hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
                 )}
               >
@@ -144,8 +149,8 @@ export default function About() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile (opens in new tab)"
                 className={cn(
-                  "inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium",
-                  "border border-[var(--border)] text-[var(--fg-muted)]",
+                  "inline-flex items-center gap-2 px-4 py-2 text-sm font-medium",
+                  "border-b border-[var(--border)] text-[var(--fg-muted)]",
                   "hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
                 )}
               >

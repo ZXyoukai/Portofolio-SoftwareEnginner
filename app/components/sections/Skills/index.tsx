@@ -52,10 +52,10 @@ function SkillPill({ skill }: Readonly<{ skill: Skill }>) {
   return (
     <div
       className={[
-        "inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl",
-        "bg-[var(--bg-card)] border border-[var(--border)]",
-        "hover:border-[var(--accent)]/50 hover:bg-[var(--bg-subtle)]",
-        // transition-colors only — avoids compositor layer promotion from scale/shadow
+        // Geometric pill: left accent stripe, square corners, no box border
+        "inline-flex items-center gap-2.5 px-4 py-2.5",
+        "bg-[var(--bg-card)] border-l-2 border-[var(--accent)]/30",
+        "hover:border-[var(--accent)] hover:bg-[var(--bg-subtle)]",
         "transition-colors duration-200",
         "whitespace-nowrap select-none cursor-default",
       ].join(" ")}

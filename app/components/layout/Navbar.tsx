@@ -89,7 +89,7 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <button
             className={cn(
-              "md:hidden flex items-center justify-center w-9 h-9 rounded-lg",
+              "md:hidden flex items-center justify-center w-9 h-9",
               "text-[var(--fg-muted)] hover:text-[var(--fg-base)] hover:bg-[var(--bg-card)]",
               "transition-colors duration-200"
             )}
@@ -119,7 +119,7 @@ export default function Navbar() {
                   href={href}
                   onClick={() => setMenuOpen(false)}
                   className={cn(
-                    "block py-2.5 px-3 rounded-lg text-sm font-medium",
+                    "block py-2.5 px-3 text-sm font-medium",
                     "text-[var(--fg-muted)] hover:text-[var(--fg-base)] hover:bg-[var(--bg-card)]",
                     "transition-colors duration-200"
                   )}

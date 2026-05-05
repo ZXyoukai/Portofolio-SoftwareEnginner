@@ -22,14 +22,14 @@ export default function TimelineItem({
 
       {/* ── Timeline connector ─────────────────────────────────── */}
       <div className="flex flex-col items-center shrink-0">
-        {/* Dot */}
+        {/* Diamond dot — rotate-45 square replaces rounded-full circle */}
         <div
           aria-hidden="true"
           className={cn(
-            "w-3.5 h-3.5 rounded-full border-2 mt-1.5 shrink-0",
+            "w-3 h-3 rotate-45 mt-1.5 shrink-0",
             item.current
-              ? "border-[var(--accent)] bg-[var(--accent)]"
-              : "border-[var(--border-strong)] bg-[var(--bg-subtle)]"
+              ? "bg-[var(--accent)]"
+              : "bg-[var(--bg-subtle)] ring-1 ring-[var(--border-strong)]"
           )}
         />
         {/* Vertical line */}
@@ -60,12 +60,13 @@ export default function TimelineItem({
           </div>
 
           <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
+            {/* Period badge — background tint + bottom underline, no box border, no rounding */}
             <span
               className={cn(
-                "text-xs font-medium px-2.5 py-0.5 rounded-full",
+                "text-xs font-medium px-2.5 py-0.5",
                 item.current
-                  ? "bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent)]/30"
-                  : "bg-[var(--bg-card)] text-[var(--fg-muted)] border border-[var(--border)]"
+                  ? "bg-[var(--accent-subtle)] text-[var(--accent)] border-b border-[var(--accent)]/50"
+                  : "bg-[var(--bg-card)] text-[var(--fg-muted)] border-b border-[var(--border)]"
               )}
             >
               {period}
@@ -84,9 +85,10 @@ export default function TimelineItem({
               key={bullet}
               className="flex items-start gap-2.5 text-sm text-[var(--fg-muted)] leading-relaxed"
             >
+              {/* Square bullet — no rounding */}
               <span
                 aria-hidden="true"
-                className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
+                className="mt-1.5 w-1.5 h-1.5 bg-[var(--accent)] shrink-0"
               />
               {bullet}
             </li>

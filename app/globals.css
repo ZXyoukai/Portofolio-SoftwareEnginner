@@ -13,10 +13,10 @@
   --fg-muted:       #4b5563;
   --fg-subtle:      #9ca3af;
 
-  /* Accent — Indigo */
-  --accent:         #6366f1;
-  --accent-hover:   #4f46e5;
-  --accent-subtle:  #eef2ff;
+  /* Accent — Node.js Green */
+  --accent:         #3a7d34;
+  --accent-hover:   #2d6128;
+  --accent-subtle:  #edf7ec;
 
   /* Border */
   --border:         #e5e7eb;
@@ -39,10 +39,10 @@
   --fg-muted:       #9ca3af;
   --fg-subtle:      #6b7280;
 
-  /* Accent — Indigo (slightly brighter in dark) */
-  --accent:         #818cf8;
-  --accent-hover:   #6366f1;
-  --accent-subtle:  #1e1b4b;
+  /* Accent — Node.js Green (brighter on dark background) */
+  --accent:         #68a063;
+  --accent-hover:   #7db977;
+  --accent-subtle:  #162916;
 
   /* Border */
   --border:         #1f2937;

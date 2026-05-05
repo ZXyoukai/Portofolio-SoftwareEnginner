@@ -16,7 +16,7 @@ export default function LanguageToggle() {
     <div
       role="group"
       aria-label="Language selector"
-      className="flex items-center gap-1 rounded-lg p-1 bg-[var(--bg-card)]"
+      className="flex items-center gap-1 p-1 bg-[var(--bg-card)]"
     >
       {LANGS.map(({ value, label }) => (
         <button
@@ -25,7 +25,7 @@ export default function LanguageToggle() {
           aria-pressed={lang === value}
           aria-label={`Switch language to ${label}`}
           className={cn(
-            "px-2.5 py-1 rounded-md text-xs font-semibold transition-colors duration-200",
+            "px-2.5 py-1 text-xs font-semibold transition-colors duration-200",
             lang === value
               ? "bg-[var(--accent)] text-white"
               : "text-[var(--fg-muted)] hover:text-[var(--fg-base)] hover:bg-[var(--bg-subtle)]"

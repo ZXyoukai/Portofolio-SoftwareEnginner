@@ -29,11 +29,12 @@ interface FormState {
   message: string;
 }
 
+// Underline-style inputs: no box border, no rounded corners
 const inputCls = cn(
-  "w-full rounded-xl px-4 py-2.5 text-sm",
-  "bg-[var(--bg-base)] border border-[var(--border)]",
+  "w-full px-0 py-2.5 text-sm",
+  "bg-transparent border-b-2 border-[var(--border)]",
   "text-[var(--fg-base)] placeholder:text-[var(--fg-subtle)]",
-  "focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/30",
+  "focus:outline-none focus:border-[var(--accent)]",
   "transition-colors duration-200"
 );
 
@@ -66,11 +67,11 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10">
 
-          {/* ── Left info panel ──────────────────────────────────── */}
+          {/* ── Left info panel — thick left accent stripe, square corners ── */}
           <div
             className={cn(
-              "lg:col-span-2 rounded-2xl p-6",
-              "bg-[var(--bg-subtle)] border border-[var(--border)]",
+              "lg:col-span-2 p-6",
+              "bg-[var(--bg-subtle)] border-l-4 border-[var(--accent)]/50",
               "flex flex-col gap-5"
             )}
           >
@@ -130,7 +131,7 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* ── Right: form ──────────────────────────────────────── */}
+          {/* ── Right: form ──────────────────────────────────────────── */}
           <div className="lg:col-span-3">
             {sent ? (
               <div
@@ -138,7 +139,8 @@ export default function Contact() {
                 aria-live="polite"
                 className={cn(
                   "h-full min-h-[260px] flex flex-col items-center justify-center gap-3",
-                  "rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)] p-8 text-center"
+                  // Success state: green left stripe, no box border
+                  "bg-[var(--bg-subtle)] border-l-4 border-[var(--success)] p-8 text-center"
                 )}
               >
                 <CheckCircle size={44} className="text-[var(--success)]" aria-hidden="true" />
@@ -151,12 +153,12 @@ export default function Contact() {
                 onSubmit={handleSubmit}
                 noValidate
                 aria-label="Contact form"
-                className="flex flex-col gap-3"
+                className="flex flex-col gap-6"
               >
                 {/* Name + Email side by side on md+ */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="c-name" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1">
+                    <label htmlFor="c-name" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-2">
                       {t.contact.form.name}
                     </label>
                     <input
@@ -172,7 +174,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="c-email" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1">
+                    <label htmlFor="c-email" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-2">
                       {t.contact.form.email}
                     </label>
                     <input
@@ -191,7 +193,7 @@ export default function Contact() {
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="c-message" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1">
+                  <label htmlFor="c-message" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-2">
                     {t.contact.form.message}
                   </label>
                   <textarea
@@ -206,15 +208,15 @@ export default function Contact() {
                   />
                 </div>
 
-                {/* Submit */}
+                {/* Submit — square, no border */}
                 <button
                   type="submit"
                   className={cn(
                     "self-start inline-flex items-center gap-2",
-                    "px-6 py-2.5 rounded-xl font-medium text-sm",
+                    "px-6 py-2.5 font-medium text-sm",
                     "bg-[var(--accent)] text-white",
-                    "hover:bg-[var(--accent-hover)] shadow-sm hover:shadow-md hover:shadow-[var(--accent)]/20",
-                    "transition-all duration-200",
+                    "hover:bg-[var(--accent-hover)]",
+                    "transition-colors duration-200",
                     "focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
                   )}
                 >

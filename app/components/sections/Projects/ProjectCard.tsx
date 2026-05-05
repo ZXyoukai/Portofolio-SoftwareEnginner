@@ -10,32 +10,34 @@ interface ProjectCardProps {
   githubComingSoon: string;
 }
 
+// bg only — no border classes; border is now handled via left stripe on the card
 const TYPE_META: Record<
   string,
   { label: string; icon: React.ElementType; accent: string; bg: string }
 > = {
-  backend:        { label: "Backend",        icon: Server,    accent: "text-violet-400", bg: "bg-violet-500/10 border-violet-500/20" },
-  infrastructure: { label: "Infrastructure", icon: Container, accent: "text-orange-400", bg: "bg-orange-500/10 border-orange-500/20" },
-  hackathon:      { label: "Hackathon",      icon: Trophy,    accent: "text-amber-400",  bg: "bg-amber-500/10 border-amber-500/20"  },
-  fullstack:      { label: "Full Stack",     icon: Layers,    accent: "text-cyan-400",   bg: "bg-cyan-500/10 border-cyan-500/20"    },
+  backend:        { label: "Backend",        icon: Server,    accent: "text-violet-400", bg: "bg-violet-500/10" },
+  infrastructure: { label: "Infrastructure", icon: Container, accent: "text-orange-400", bg: "bg-orange-500/10" },
+  hackathon:      { label: "Hackathon",      icon: Trophy,    accent: "text-amber-400",  bg: "bg-amber-500/10"  },
+  fullstack:      { label: "Full Stack",     icon: Layers,    accent: "text-cyan-400",   bg: "bg-cyan-500/10"   },
 } as const;
 
+// bg + text only — no border classes
 const STACK_COLORS: Record<string, string> = {
-  "Go":          "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
-  "NestJS":      "bg-red-500/10 text-red-400 border-red-500/20",
-  "TypeScript":  "bg-blue-500/10 text-blue-400 border-blue-500/20",
-  "C++98":       "bg-violet-500/10 text-violet-400 border-violet-500/20",
-  "Docker":      "bg-sky-500/10 text-sky-400 border-sky-500/20",
-  "Docker-Compose": "bg-sky-500/10 text-sky-400 border-sky-500/20",
-  "PostgreSQL":  "bg-indigo-500/10 text-indigo-400 border-indigo-500/20",
-  "Redis":       "bg-rose-500/10 text-rose-400 border-rose-500/20",
-  "Python":      "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
-  "Debian":      "bg-red-500/10 text-red-400 border-red-500/20",
-  "NGINX":       "bg-green-500/10 text-green-400 border-green-500/20",
-  "AWS":         "bg-orange-500/10 text-orange-400 border-orange-500/20",
+  "Go":             "bg-cyan-500/10 text-cyan-400",
+  "NestJS":         "bg-red-500/10 text-red-400",
+  "TypeScript":     "bg-blue-500/10 text-blue-400",
+  "C++98":          "bg-violet-500/10 text-violet-400",
+  "Docker":         "bg-sky-500/10 text-sky-400",
+  "Docker-Compose": "bg-sky-500/10 text-sky-400",
+  "PostgreSQL":     "bg-indigo-500/10 text-indigo-400",
+  "Redis":          "bg-rose-500/10 text-rose-400",
+  "Python":         "bg-yellow-500/10 text-yellow-400",
+  "Debian":         "bg-red-500/10 text-red-400",
+  "NGINX":          "bg-green-500/10 text-green-400",
+  "AWS":            "bg-orange-500/10 text-orange-400",
 };
 
-const DEFAULT_STACK_COLOR = "bg-[var(--bg-card)] text-[var(--fg-muted)] border-[var(--border)]";
+const DEFAULT_STACK_COLOR = "bg-[var(--bg-card)] text-[var(--fg-muted)]";
 
 export default function ProjectCard({
   project,
@@ -50,29 +52,27 @@ export default function ProjectCard({
   return (
     <article
       className={cn(
-        "group flex flex-col rounded-2xl p-5",
-        "bg-[var(--bg-base)] border border-[var(--border)]",
-        "hover:border-[var(--accent)]/40 hover:shadow-xl hover:shadow-[var(--accent)]/5",
-        "transition-all duration-300"
+        // Left accent stripe replaces the full box border; square corners throughout
+        "group flex flex-col p-5",
+        "bg-[var(--bg-base)] border-l-2 border-[var(--accent)]/30",
+        "hover:border-[var(--accent)]",
+        "transition-colors duration-300"
       )}
     >
       {/* ── Header: icon + type badge ─────────────────────────────── */}
       <div className="flex items-start justify-between gap-3 mb-4">
-        {/* Type icon */}
+        {/* Type icon — square, background tint only */}
         <div
           aria-hidden="true"
-          className={cn(
-            "w-11 h-11 rounded-xl border flex items-center justify-center shrink-0",
-            meta.bg
-          )}
+          className={cn("w-11 h-11 flex items-center justify-center shrink-0", meta.bg)}
         >
           <Icon size={20} className={meta.accent} />
         </div>
 
-        {/* Type badge */}
+        {/* Type badge — background tint only, no border, no rounding */}
         <span
           className={cn(
-            "text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border",
+            "text-[10px] font-bold uppercase tracking-widest px-2.5 py-1",
             meta.bg,
             meta.accent
           )}
@@ -91,13 +91,13 @@ export default function ProjectCard({
         {project.description[lang]}
       </p>
 
-      {/* ── Stack pills ───────────────────────────────────────────── */}
+      {/* ── Stack pills — background tint, no border, no rounding ─── */}
       <div className="flex flex-wrap gap-1.5 mb-4">
         {project.stack.map((tech) => (
           <span
             key={tech}
             className={cn(
-              "text-[11px] font-mono font-medium px-2 py-0.5 rounded-md border",
+              "text-[11px] font-mono font-medium px-2 py-0.5",
               STACK_COLORS[tech] ?? DEFAULT_STACK_COLOR
             )}
           >

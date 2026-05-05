@@ -29,7 +29,7 @@ export default function Hero() {
         className="absolute inset-0 -z-10 opacity-20 dark:opacity-30"
       >
         <Threads
-          color={[0.388, 0.4, 0.949]}
+          color={[0.408, 0.627, 0.388]}
           amplitude={1.5}
           distance={0.3}
           enableMouseInteraction
@@ -52,8 +52,8 @@ export default function Hero() {
       {/* ── Content ────────────────────────────────────────────────────── */}
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-6">
 
-        {/* Terminal badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)]/80 backdrop-blur-sm text-[var(--fg-muted)] text-xs font-mono">
+        {/* Terminal badge — no border, no rounding; mono bg chip */}
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--bg-card)]/80 backdrop-blur-sm text-[var(--fg-muted)] text-xs font-mono">
           <Terminal size={12} aria-hidden="true" className="text-[var(--accent)]" />
           <span>{t.hero.greeting}</span>
         </div>
@@ -78,44 +78,47 @@ export default function Hero() {
           {t.hero.tagline}
         </p>
 
-        {/* CTA buttons */}
+        {/* CTA buttons — square corners throughout */}
         <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
+          {/* Primary: solid accent, no border */}
           <a
             href="/cv.pdf"
             download
             aria-label={t.hero.cta.downloadCv}
             className={cn(
-              "inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm",
+              "inline-flex items-center gap-2 px-6 py-3 font-medium text-sm",
               "bg-[var(--accent)] text-white",
-              "hover:bg-[var(--accent-hover)] shadow-sm hover:shadow-lg hover:shadow-[var(--accent)]/25",
-              "transition-all duration-200"
+              "hover:bg-[var(--accent-hover)]",
+              "transition-colors duration-200"
             )}
           >
             <Download size={16} aria-hidden="true" />
             {t.hero.cta.downloadCv}
           </a>
 
+          {/* Secondary: underline-only, no box border */}
           <a
             href={GITHUB_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile (opens in new tab)"
             className={cn(
-              "inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm",
-              "border border-[var(--border-strong)] text-[var(--fg-base)] bg-[var(--bg-card)]/60 backdrop-blur-sm",
+              "inline-flex items-center gap-2 px-6 py-3 font-medium text-sm",
+              "border-b-2 border-[var(--border-strong)] text-[var(--fg-base)] bg-[var(--bg-card)]/60 backdrop-blur-sm",
               "hover:border-[var(--accent)] hover:text-[var(--accent)]",
-              "transition-all duration-200"
+              "transition-colors duration-200"
             )}
           >
             <ExternalLink size={16} aria-hidden="true" />
             {t.hero.cta.github}
           </a>
 
+          {/* Ghost: text only */}
           <a
             href="#contact"
             aria-label={t.hero.cta.contact}
             className={cn(
-              "inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm",
+              "inline-flex items-center gap-2 px-6 py-3 font-medium text-sm",
               "text-[var(--fg-muted)] hover:text-[var(--fg-base)] hover:bg-[var(--bg-card)]/80",
               "transition-all duration-200"
             )}
