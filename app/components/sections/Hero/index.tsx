@@ -1,10 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Download, ExternalLink, ArrowDown, Terminal } from "lucide-react";
 import { useLanguage } from "@/app/hooks/useLanguage";
 import { cn } from "@/app/lib/utils";
+import { GITHUB_PROFILE_URL } from "@/app/lib/constants";
 
-const GITHUB_URL = "https://github.com"; // user to replace with real profile
+/** Threads loads client-side only — WebGL not available on server */
+const Threads = dynamic(() => import("@/app/components/ui/Threads"), {
+  ssr: false,
+});
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -18,26 +23,29 @@ export default function Hero() {
         "px-4 sm:px-6 lg:px-8 pt-16 pb-8 overflow-hidden"
       )}
     >
-      {/* ── Background grid dots ───────────────────────────────────────── */}
+      {/* ── Threads animated background ────────────────────────────────── */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      {/* Radial fade overlay to soften edges */}
+        className="absolute inset-0 -z-10 opacity-20 dark:opacity-30"
+      >
+        <Threads
+          color={[0.388, 0.4, 0.949]}
+          amplitude={1.5}
+          distance={0.3}
+          enableMouseInteraction
+        />
+      </div>
+
+      {/* Radial fade overlay — softens the edges of the threads */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,transparent_20%,var(--bg-base)_80%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,transparent_10%,var(--bg-base)_75%)]"
       />
 
       {/* ── Accent glow blob ───────────────────────────────────────────── */}
       <div
         aria-hidden="true"
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 w-[600px] h-[400px] rounded-full opacity-10 blur-3xl"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 w-[600px] h-[400px] rounded-full opacity-8 blur-3xl"
         style={{ background: "var(--accent)" }}
       />
 
@@ -45,7 +53,7 @@ export default function Hero() {
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-6">
 
         {/* Terminal badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)] text-[var(--fg-muted)] text-xs font-mono">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)]/80 backdrop-blur-sm text-[var(--fg-muted)] text-xs font-mono">
           <Terminal size={12} aria-hidden="true" className="text-[var(--accent)]" />
           <span>{t.hero.greeting}</span>
         </div>
@@ -59,7 +67,10 @@ export default function Hero() {
         <div className="flex items-center gap-2 text-xl sm:text-2xl md:text-3xl font-mono font-medium">
           <span className="text-[var(--accent)]">&gt;</span>
           <span className="text-[var(--fg-muted)]">{t.hero.title}</span>
-          <span className="w-0.5 h-7 bg-[var(--accent)] animate-[blink_1s_step-end_infinite]" aria-hidden="true" />
+          <span
+            className="w-0.5 h-7 bg-[var(--accent)] animate-[blink_1s_step-end_infinite]"
+            aria-hidden="true"
+          />
         </div>
 
         {/* Tagline */}
@@ -76,7 +87,7 @@ export default function Hero() {
             className={cn(
               "inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm",
               "bg-[var(--accent)] text-white",
-              "hover:bg-[var(--accent-hover)] shadow-sm hover:shadow-lg",
+              "hover:bg-[var(--accent-hover)] shadow-sm hover:shadow-lg hover:shadow-[var(--accent)]/25",
               "transition-all duration-200"
             )}
           >
@@ -85,13 +96,13 @@ export default function Hero() {
           </a>
 
           <a
-            href={GITHUB_URL}
+            href={GITHUB_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile (opens in new tab)"
             className={cn(
               "inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm",
-              "border border-[var(--border-strong)] text-[var(--fg-base)]",
+              "border border-[var(--border-strong)] text-[var(--fg-base)] bg-[var(--bg-card)]/60 backdrop-blur-sm",
               "hover:border-[var(--accent)] hover:text-[var(--accent)]",
               "transition-all duration-200"
             )}
@@ -105,7 +116,7 @@ export default function Hero() {
             aria-label={t.hero.cta.contact}
             className={cn(
               "inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm",
-              "text-[var(--fg-muted)] hover:text-[var(--fg-base)] hover:bg-[var(--bg-card)]",
+              "text-[var(--fg-muted)] hover:text-[var(--fg-base)] hover:bg-[var(--bg-card)]/80",
               "transition-all duration-200"
             )}
           >
@@ -115,7 +126,10 @@ export default function Hero() {
 
         {/* Location + availability pill */}
         <div className="flex items-center gap-1.5 text-xs text-[var(--fg-subtle)] mt-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" aria-hidden="true" />
+          <span
+            className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse"
+            aria-hidden="true"
+          />
           <span>Luanda, Angola · Available for opportunities</span>
         </div>
       </div>

@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
+import { Mail, Phone, Send, CheckCircle, MapPin } from "lucide-react";
 import { useLanguage } from "@/app/hooks/useLanguage";
 import SectionHeader from "@/app/components/ui/SectionHeader";
 import { cn } from "@/app/lib/utils";
 import { EMAIL, LINKEDIN_URL } from "@/app/lib/constants";
 
 /** LinkedIn SVG mark — lucide-react removed trademark icons */
-function LinkedinMark({ size = 16 }: Readonly<{ size?: number }>) {
+function LinkedinMark({ size = 14 }: Readonly<{ size?: number }>) {
   return (
     <svg
       width={size}
@@ -29,37 +29,8 @@ interface FormState {
   message: string;
 }
 
-const linkBase = cn(
-  "flex items-center gap-3 p-4 rounded-xl",
-  "bg-[var(--bg-subtle)] border border-[var(--border)]",
-  "hover:border-[var(--accent)]/50 hover:text-[var(--accent)]",
-  "transition-all duration-200 group"
-);
-
-const iconWrap = cn(
-  "w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border)]",
-  "flex items-center justify-center shrink-0",
-  "group-hover:bg-[var(--accent-subtle)] group-hover:border-[var(--accent)]/30 transition-colors"
-);
-
-function ContactLinkLabel({
-  label,
-  display,
-}: Readonly<{ label: string; display: string }>) {
-  return (
-    <div className="min-w-0">
-      <p className="text-[10px] uppercase tracking-widest text-[var(--fg-subtle)] font-semibold">
-        {label}
-      </p>
-      <p className="text-sm text-[var(--fg-muted)] group-hover:text-[var(--accent)] truncate transition-colors">
-        {display}
-      </p>
-    </div>
-  );
-}
-
-const inputBase = cn(
-  "w-full rounded-xl px-4 py-3 text-sm",
+const inputCls = cn(
+  "w-full rounded-xl px-4 py-2.5 text-sm",
   "bg-[var(--bg-base)] border border-[var(--border)]",
   "text-[var(--fg-base)] placeholder:text-[var(--fg-subtle)]",
   "focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/30",
@@ -69,70 +40,80 @@ const inputBase = cn(
 export default function Contact() {
   const { t } = useLanguage();
   const [form, setForm] = useState<FormState>({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const subject = encodeURIComponent(`Portfolio Contact — ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    );
+    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
     window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
+    setSent(true);
+    setTimeout(() => setSent(false), 5000);
   }
 
   return (
     <section
       id="contact"
       aria-label={t.contact.sectionTitle}
-      className="py-24 px-4 sm:px-6 lg:px-8"
+      className="py-20 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          title={t.contact.sectionTitle}
-          subtitle={t.contact.subtitle}
-        />
+      <div className="max-w-5xl mx-auto">
+        <SectionHeader title={t.contact.sectionTitle} subtitle={t.contact.subtitle} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10">
 
-          {/* ── Left: contact info ───────────────────────────────── */}
-          <div className="lg:col-span-2 flex flex-col gap-6">
-
-            {/* Location */}
-            <div className="flex items-center gap-3 text-sm text-[var(--fg-muted)]">
-              <div
-                aria-hidden="true"
-                className="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] flex items-center justify-center shrink-0"
-              >
-                <MapPin size={16} className="text-[var(--accent)]" />
+          {/* ── Left info panel ──────────────────────────────────── */}
+          <div
+            className={cn(
+              "lg:col-span-2 rounded-2xl p-6",
+              "bg-[var(--bg-subtle)] border border-[var(--border)]",
+              "flex flex-col gap-5"
+            )}
+          >
+            {/* Availability dot + title */}
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" />
+                <span className="text-xs font-semibold text-[var(--success)]">Available</span>
               </div>
-              <span>{t.contact.location}</span>
+              <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+                {t.contact.subtitle}
+              </p>
             </div>
 
-            {/* Contact links */}
+            {/* Divider */}
+            <div className="border-t border-[var(--border)]" />
+
+            {/* Contact rows */}
             <div className="flex flex-col gap-3">
+              {/* Location */}
+              <div className="flex items-center gap-3 text-sm text-[var(--fg-muted)]">
+                <MapPin size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                <span>{t.contact.location}</span>
+              </div>
 
               {/* Email */}
-              <a href={`mailto:${EMAIL}`} aria-label={`Email: ${EMAIL}`} className={linkBase}>
-                <div aria-hidden="true" className={iconWrap}>
-                  <Mail size={16} className="text-[var(--accent)]" />
-                </div>
-                <ContactLinkLabel label="Email" display={EMAIL} />
+              <a
+                href={`mailto:${EMAIL}`}
+                className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors group"
+                aria-label={`Email: ${EMAIL}`}
+              >
+                <Mail size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                <span className="truncate">{EMAIL}</span>
               </a>
 
               {/* Phone */}
-              <a href="tel:+244957070303" aria-label="Phone: +244 957 070 303" className={linkBase}>
-                <div aria-hidden="true" className={iconWrap}>
-                  <Phone size={16} className="text-[var(--accent)]" />
-                </div>
-                <ContactLinkLabel label="Phone" display="+244 957 070 303" />
+              <a
+                href="tel:+244957070303"
+                className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+                aria-label="Phone: +244 957 070 303"
+              >
+                <Phone size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                <span>+244 957 070 303</span>
               </a>
 
               {/* LinkedIn */}
@@ -140,53 +121,28 @@ export default function Contact() {
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
                 aria-label="LinkedIn (opens in new tab)"
-                className={linkBase}
               >
-                <div aria-hidden="true" className={iconWrap}>
-                  <LinkedinMark size={16} />
-                </div>
-                <ContactLinkLabel
-                  label="LinkedIn"
-                  display="linkedin.com/in/domingos-germano-franco"
-                />
+                <LinkedinMark size={14} />
+                <span className="truncate">linkedin.com/in/domingos-germano-franco</span>
               </a>
-            </div>
-
-            {/* Availability indicator */}
-            <div
-              className={cn(
-                "flex items-center gap-2.5 p-4 rounded-xl",
-                "bg-[var(--bg-subtle)] border border-[var(--border)]"
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className="w-2.5 h-2.5 rounded-full bg-[var(--success)] animate-pulse shrink-0"
-              />
-              <p className="text-sm text-[var(--fg-muted)]">
-                {t.contact.subtitle}
-              </p>
             </div>
           </div>
 
           {/* ── Right: form ──────────────────────────────────────── */}
           <div className="lg:col-span-3">
-            {submitted ? (
+            {sent ? (
               <div
                 role="status"
                 aria-live="polite"
                 className={cn(
-                  "flex flex-col items-center justify-center gap-4 h-full min-h-64",
+                  "h-full min-h-[260px] flex flex-col items-center justify-center gap-3",
                   "rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border)] p-8 text-center"
                 )}
               >
-                <CheckCircle
-                  size={48}
-                  className="text-[var(--success)]"
-                  aria-hidden="true"
-                />
-                <p className="text-lg font-semibold text-[var(--fg-base)]">
+                <CheckCircle size={44} className="text-[var(--success)]" aria-hidden="true" />
+                <p className="text-base font-semibold text-[var(--fg-base)]">
                   {t.contact.form.success}
                 </p>
               </div>
@@ -195,67 +151,58 @@ export default function Contact() {
                 onSubmit={handleSubmit}
                 noValidate
                 aria-label="Contact form"
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-3"
               >
-                {/* Name */}
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block text-xs font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1.5"
-                  >
-                    {t.contact.form.name}
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder="Domingos Franco"
-                    className={inputBase}
-                  />
-                </div>
-
-                {/* Email */}
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block text-xs font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1.5"
-                  >
-                    {t.contact.form.email}
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="hello@example.com"
-                    className={inputBase}
-                  />
+                {/* Name + Email side by side on md+ */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="c-name" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1">
+                      {t.contact.form.name}
+                    </label>
+                    <input
+                      id="c-name"
+                      name="name"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="Domingos Franco"
+                      className={inputCls}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="c-email" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1">
+                      {t.contact.form.email}
+                    </label>
+                    <input
+                      id="c-email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="hello@example.com"
+                      className={inputCls}
+                    />
+                  </div>
                 </div>
 
                 {/* Message */}
                 <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="block text-xs font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1.5"
-                  >
+                  <label htmlFor="c-message" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-1">
                     {t.contact.form.message}
                   </label>
                   <textarea
-                    id="contact-message"
+                    id="c-message"
                     name="message"
                     required
-                    rows={5}
+                    rows={6}
                     value={form.message}
                     onChange={handleChange}
                     placeholder="..."
-                    className={cn(inputBase, "resize-none")}
+                    className={cn(inputCls, "resize-none")}
                   />
                 </div>
 
@@ -263,15 +210,15 @@ export default function Contact() {
                 <button
                   type="submit"
                   className={cn(
-                    "inline-flex items-center justify-center gap-2",
-                    "px-6 py-3 rounded-xl font-medium text-sm",
+                    "self-start inline-flex items-center gap-2",
+                    "px-6 py-2.5 rounded-xl font-medium text-sm",
                     "bg-[var(--accent)] text-white",
-                    "hover:bg-[var(--accent-hover)] shadow-sm hover:shadow-lg hover:shadow-[var(--accent)]/20",
+                    "hover:bg-[var(--accent-hover)] shadow-sm hover:shadow-md hover:shadow-[var(--accent)]/20",
                     "transition-all duration-200",
                     "focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
                   )}
                 >
-                  <Send size={15} aria-hidden="true" />
+                  <Send size={14} aria-hidden="true" />
                   {t.contact.form.submit}
                 </button>
               </form>

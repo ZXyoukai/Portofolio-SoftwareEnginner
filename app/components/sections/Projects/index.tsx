@@ -51,10 +51,10 @@ export default function Projects() {
               aria-selected={active === key}
               onClick={() => setActive(key)}
               className={cn(
-                "px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150",
+                "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-150",
                 active === key
-                  ? "bg-[var(--accent)] text-white"
-                  : "bg-[var(--bg-card)] text-[var(--fg-muted)] hover:text-[var(--fg-base)] border border-[var(--border)]"
+                  ? "bg-[var(--accent)] text-white shadow-sm shadow-[var(--accent)]/30"
+                  : "bg-[var(--bg-card)] text-[var(--fg-muted)] hover:text-[var(--fg-base)] border border-[var(--border)] hover:border-[var(--accent)]/30"
               )}
             >
               {label}
@@ -63,7 +63,7 @@ export default function Projects() {
         </div>
 
         {/* ── Project grid ─────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {visible.map((project) => (
             <ProjectCard
               key={project.id}
@@ -72,8 +72,6 @@ export default function Projects() {
               githubRepo={null}
               viewOnGithub={t.projects.viewOnGithub}
               githubComingSoon={t.projects.githubComingSoon}
-              architectureDiagram={t.projects.architectureDiagram}
-              imageComingSoon={t.projects.imageComingSoon}
             />
           ))}
         </div>
