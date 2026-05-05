@@ -55,9 +55,9 @@ function SkillPill({ skill }: Readonly<{ skill: Skill }>) {
         "inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl",
         "bg-[var(--bg-card)] border border-[var(--border)]",
         "hover:border-[var(--accent)]/50 hover:bg-[var(--bg-subtle)]",
-        "transition-all duration-200 hover:scale-105",
+        // transition-colors only — avoids compositor layer promotion from scale/shadow
+        "transition-colors duration-200",
         "whitespace-nowrap select-none cursor-default",
-        "shadow-sm hover:shadow-md hover:shadow-[var(--accent)]/10",
       ].join(" ")}
     >
       {Icon && (

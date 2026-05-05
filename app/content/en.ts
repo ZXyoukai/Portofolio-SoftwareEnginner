@@ -12,7 +12,7 @@ export const en: PortfolioContent = {
   },
 
   hero: {
-    greeting: "Hi, I'm",
+    greeting: "ZXyoukai",
     name: "Domingos Germano Franco",
     title: "Software Engineer · Backend Developer",
     tagline:

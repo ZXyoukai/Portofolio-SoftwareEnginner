@@ -2,8 +2,14 @@
 /**
  * Threads background — adapted from ReactBits (MIT + Commons Clause)
  * Source: https://reactbits.dev/backgrounds/threads
- * Adapted to use design-system colour tokens via props.
- * Requires: ogl
+ * Performance optimisations applied:
+ *   - antialias: false          → removes MSAA GPU cost
+ *   - dpr capped at 1           → halves fragment count on retina screens
+ *   - u_line_count 40 → 20     → ~50% fewer shader iterations
+ *   - precision mediump float   → faster ALU on mobile GPUs
+ *   - Page Visibility API       → pause RAF when tab hidden
+ *   - IntersectionObserver      → pause RAF when off-screen
+ *   - mouse throttle            → one event per rAF frame max
  */
 
 import { useEffect, useRef } from "react";
@@ -28,8 +34,9 @@ void main() {
 }
 `;
 
+// mediump instead of highp — cheaper ALU on mobile/integrated GPUs
 const fragmentShader = /* glsl */ `
-precision highp float;
+precision mediump float;
 
 uniform float iTime;
 uniform vec3 iResolution;
@@ -40,7 +47,7 @@ uniform vec2 uMouse;
 
 #define PI 3.1415926538
 
-const int u_line_count = 40;
+const int u_line_count = 20;
 const float u_line_width = 7.0;
 const float u_line_blur = 10.0;
 
@@ -132,7 +139,12 @@ export default function Threads({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({ alpha: true });
+    // ── Renderer: no AA, dpr capped at 1 to halve fragment count on retina ──
+    const renderer = new Renderer({
+      alpha: true,
+      antialias: false,
+      dpr: 1,
+    });
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
@@ -161,27 +173,47 @@ export default function Threads({
 
     const mesh = new Mesh(gl, { geometry, program });
 
+    // ── Resize ───────────────────────────────────────────────────────────────
     function resize() {
       if (!container) return;
       const { clientWidth, clientHeight } = container;
       renderer.setSize(clientWidth, clientHeight);
       program.uniforms.iResolution.value.r = clientWidth;
       program.uniforms.iResolution.value.g = clientHeight;
-      program.uniforms.iResolution.value.b =
-        clientWidth / (clientHeight || 1);
+      program.uniforms.iResolution.value.b = clientWidth / (clientHeight || 1);
     }
     window.addEventListener("resize", resize);
     resize();
 
+    // ── Pause flags (Page Visibility + IntersectionObserver) ─────────────────
+    let isVisible = true;   // IntersectionObserver: hero in viewport
+    let isActive = !document.hidden; // Page Visibility API
+
+    const observer = new IntersectionObserver(
+      ([entry]) => { isVisible = entry.isIntersecting; },
+      { threshold: 0 }
+    );
+    observer.observe(container);
+
+    function handleVisibilityChange() {
+      isActive = !document.hidden;
+    }
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    // ── Mouse throttle (one update per rAF frame max) ─────────────────────────
     const currentMouse = [0.5, 0.5];
     let targetMouse = [0.5, 0.5];
+    let mousePending = false;
 
     function handleMouseMove(e: MouseEvent) {
       if (!container) return;
+      if (mousePending) return; // already have a pending update for this frame
+      mousePending = true;
       const rect = container.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = 1.0 - (e.clientY - rect.top) / rect.height;
-      targetMouse = [x, y];
+      targetMouse = [
+        (e.clientX - rect.left) / rect.width,
+        1.0 - (e.clientY - rect.top) / rect.height,
+      ];
     }
     function handleMouseLeave() {
       targetMouse = [0.5, 0.5];
@@ -191,23 +223,33 @@ export default function Threads({
       container.addEventListener("mouseleave", handleMouseLeave);
     }
 
+    // ── Render loop ───────────────────────────────────────────────────────────
     function update(t: number) {
+      animationFrameId.current = requestAnimationFrame(update);
+
+      // Skip render entirely when hidden or off-screen
+      if (!isActive || !isVisible) return;
+
       if (enableMouseInteraction) {
+        mousePending = false; // consume pending mouse event
         const s = 0.05;
         currentMouse[0] += s * (targetMouse[0] - currentMouse[0]);
         currentMouse[1] += s * (targetMouse[1] - currentMouse[1]);
         program.uniforms.uMouse.value[0] = currentMouse[0];
         program.uniforms.uMouse.value[1] = currentMouse[1];
       }
+
       program.uniforms.iTime.value = t * 0.001;
       renderer.render({ scene: mesh });
-      animationFrameId.current = requestAnimationFrame(update);
     }
     animationFrameId.current = requestAnimationFrame(update);
 
+    // ── Cleanup ───────────────────────────────────────────────────────────────
     return () => {
       cancelAnimationFrame(animationFrameId.current);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      observer.disconnect();
       if (enableMouseInteraction) {
         container.removeEventListener("mousemove", handleMouseMove);
         container.removeEventListener("mouseleave", handleMouseLeave);
