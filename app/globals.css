@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
+/* ─── Design Tokens ──────────────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --bg-base:        #ffffff;
+  --bg-subtle:      #f8f9fa;
+  --bg-card:        #f1f3f5;
+
+  /* Foregrounds */
+  --fg-base:        #0f1117;
+  --fg-muted:       #4b5563;
+  --fg-subtle:      #9ca3af;
+
+  /* Accent — Indigo */
+  --accent:         #6366f1;
+  --accent-hover:   #4f46e5;
+  --accent-subtle:  #eef2ff;
+
+  /* Border */
+  --border:         #e5e7eb;
+  --border-strong:  #d1d5db;
+
+  /* Status */
+  --success:        #10b981;
+  --warning:        #f59e0b;
+  --error:          #ef4444;
 }
+
+.dark {
+  /* Backgrounds */
+  --bg-base:        #0d0f14;
+  --bg-subtle:      #141720;
+  --bg-card:        #1c2030;
+
+  /* Foregrounds */
+  --fg-base:        #f1f3f9;
+  --fg-muted:       #9ca3af;
+  --fg-subtle:      #6b7280;
+
+  /* Accent — Indigo (slightly brighter in dark) */
+  --accent:         #818cf8;
+  --accent-hover:   #6366f1;
+  --accent-subtle:  #1e1b4b;
+
+  /* Border */
+  --border:         #1f2937;
+  --border-strong:  #374151;
+}
+
+/* ─── Tailwind v4 Theme Mapping ──────────────────────────────────────────── */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Colors mapped to CSS variables */
+  --color-bg-base:       var(--bg-base);
+  --color-bg-subtle:     var(--bg-subtle);
+  --color-bg-card:       var(--bg-card);
+
+  --color-fg-base:       var(--fg-base);
+  --color-fg-muted:      var(--fg-muted);
+  --color-fg-subtle:     var(--fg-subtle);
+
+  --color-accent:        var(--accent);
+  --color-accent-hover:  var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+
+  --color-border:        var(--border);
+  --color-border-strong: var(--border-strong);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Scroll Margin — offset for sticky navbar (64px) ───────────────────── */
+
+section[id] {
+  scroll-margin-top: 64px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--fg-base);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Focus Visible ──────────────────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Scrollbar (webkit) ─────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-subtle);
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+
+::selection {
+  background-color: var(--accent-subtle);
+  color: var(--fg-base);
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease forwards;
 }
