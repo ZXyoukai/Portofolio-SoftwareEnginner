@@ -12,8 +12,6 @@ const NAV_KEYS = [
   "skills",
   "experience",
   "projects",
-  "architecture",
-  "education",
   "contact",
 ] as const;
 

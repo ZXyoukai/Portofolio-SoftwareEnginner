@@ -171,6 +171,7 @@ export interface PortfolioContent {
   };
   skills: {
     sectionTitle: string;
+    subtitle: string;
     categories: Record<SkillCategory, string>;
   };
   experience: {

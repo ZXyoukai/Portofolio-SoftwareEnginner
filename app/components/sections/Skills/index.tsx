@@ -1,93 +1,148 @@
 "use client";
 
-import { useState } from "react";
 import { useLanguage } from "@/app/hooks/useLanguage";
 import { skillGroups } from "@/app/content/skills";
+import { SKILL_ICON_MAP } from "@/app/content/skillIcons";
 import SectionHeader from "@/app/components/ui/SectionHeader";
-import SkillBadge from "@/app/components/sections/Skills/SkillBadge";
-import { cn } from "@/app/lib/utils";
-import type { SkillCategory } from "@/app/types";
+import type { Skill } from "@/app/types";
+
+// ── Row configuration ───────────────────────────────────────────────────────
+// Three rows each combining related categories; alternating scroll direction
+// gives visual depth without being overwhelming.
+interface RowConfig {
+  skills: Skill[];
+  direction: "left" | "right";
+  duration: number; // seconds
+}
+
+const ROW_CONFIGS: Readonly<RowConfig[]> = [
+  {
+    skills: [
+      ...skillGroups[0].skills, // languages
+      ...skillGroups[1].skills, // backend
+    ],
+    direction: "left",
+    duration: 30,
+  },
+  {
+    skills: [
+      ...skillGroups[2].skills, // frontend
+      ...skillGroups[3].skills, // infrastructure
+      ...skillGroups[4].skills, // databases
+    ],
+    direction: "right",
+    duration: 42,
+  },
+  {
+    skills: [
+      ...skillGroups[5].skills, // devops
+      ...skillGroups[6].skills, // testing
+      ...skillGroups[7].skills, // architecture
+    ],
+    direction: "left",
+    duration: 36,
+  },
+];
+
+// ── SkillPill ───────────────────────────────────────────────────────────────
+
+function SkillPill({ skill }: Readonly<{ skill: Skill }>) {
+  const Icon = SKILL_ICON_MAP[skill.name];
+
+  return (
+    <div
+      className={[
+        "inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl",
+        "bg-[var(--bg-card)] border border-[var(--border)]",
+        "hover:border-[var(--accent)]/50 hover:bg-[var(--bg-subtle)]",
+        "transition-all duration-200 hover:scale-105",
+        "whitespace-nowrap select-none cursor-default",
+        "shadow-sm hover:shadow-md hover:shadow-[var(--accent)]/10",
+      ].join(" ")}
+    >
+      {Icon && (
+        <span aria-hidden="true" className="shrink-0 text-[var(--accent)] leading-none">
+          <Icon size={16} />
+        </span>
+      )}
+      <span className="text-sm font-medium text-[var(--fg-muted)]">{skill.name}</span>
+    </div>
+  );
+}
+
+// ── MarqueeRow ──────────────────────────────────────────────────────────────
+
+interface MarqueeRowProps {
+  skills: Skill[];
+  direction: "left" | "right";
+  duration: number;
+}
+
+function MarqueeRow({ skills, direction, duration }: Readonly<MarqueeRowProps>) {
+  // Duplicate items so the second copy seamlessly follows the first
+  const doubled = [...skills, ...skills];
+
+  return (
+    // aria-hidden: the marquee is purely decorative; skills are already
+    // communicated via the section heading and visible text in each pill.
+    <div className="relative overflow-hidden group py-1" aria-hidden="true">
+      {/* Left fade mask */}
+      <div
+        className="absolute inset-y-0 left-0 w-16 sm:w-28 z-10 pointer-events-none
+          bg-gradient-to-r from-[var(--bg-base)] to-transparent"
+      />
+      {/* Right fade mask */}
+      <div
+        className="absolute inset-y-0 right-0 w-16 sm:w-28 z-10 pointer-events-none
+          bg-gradient-to-l from-[var(--bg-base)] to-transparent"
+      />
+
+      {/* Scrolling strip */}
+      <div
+        className="marquee-strip flex items-center gap-3 w-max
+          group-hover:[animation-play-state:paused]"
+        style={{
+          animation: `marquee-${direction} ${duration}s linear infinite`,
+        }}
+      >
+        {doubled.map((skill, i) => (
+          // key: index-suffixed to prevent conflicts between the two copies
+          <SkillPill key={`${skill.name}-${i}`} skill={skill} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── Section ─────────────────────────────────────────────────────────────────
 
 export default function Skills() {
   const { t } = useLanguage();
-  const [active, setActive] = useState<SkillCategory | "all">("all");
-
-  const categories = skillGroups.map((g) => g.category);
-
-  const visibleGroups =
-    active === "all"
-      ? skillGroups
-      : skillGroups.filter((g) => g.category === active);
 
   return (
     <section
       id="skills"
       aria-label={t.skills.sectionTitle}
-      className="py-24 px-4 sm:px-6 lg:px-8"
+      className="py-24 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader title={t.skills.sectionTitle} />
+      {/* Centred header */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          title={t.skills.sectionTitle}
+          subtitle={t.skills.subtitle}
+        />
+      </div>
 
-        {/* ── Category filter tabs ──────────────────────────────────── */}
-        <div
-          role="tablist"
-          aria-label="Filter skills by category"
-          className="flex flex-wrap justify-center gap-2 mb-12"
-        >
-          <button
-            role="tab"
-            aria-selected={active === "all"}
-            onClick={() => setActive("all")}
-            className={cn(
-              "px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150",
-              active === "all"
-                ? "bg-[var(--accent)] text-white"
-                : "bg-[var(--bg-card)] text-[var(--fg-muted)] hover:text-[var(--fg-base)] border border-[var(--border)]"
-            )}
-          >
-            All
-          </button>
-
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              role="tab"
-              aria-selected={active === cat}
-              onClick={() => setActive(cat)}
-              className={cn(
-                "px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150",
-                active === cat
-                  ? "bg-[var(--accent)] text-white"
-                  : "bg-[var(--bg-card)] text-[var(--fg-muted)] hover:text-[var(--fg-base)] border border-[var(--border)]"
-              )}
-            >
-              {t.skills.categories[cat]}
-            </button>
-          ))}
-        </div>
-
-        {/* ── Skill groups ─────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {visibleGroups.map((group) => (
-            <article
-              key={group.category}
-              className={cn(
-                "flex flex-col gap-3 p-5 rounded-xl",
-                "bg-[var(--bg-subtle)] border border-[var(--border)]",
-                "hover:border-[var(--accent)]/30 transition-colors duration-200"
-              )}
-            >
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-                {t.skills.categories[group.category]}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <SkillBadge key={skill.name} name={skill.name} />
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
+      {/* Three full-bleed marquee strips */}
+      <div className="flex flex-col gap-4">
+        {ROW_CONFIGS.map((row, i) => (
+          <MarqueeRow
+            key={i}
+            skills={row.skills}
+            direction={row.direction}
+            duration={row.duration}
+          />
+        ))}
       </div>
     </section>
   );

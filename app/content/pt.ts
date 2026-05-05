@@ -53,6 +53,7 @@ export const pt: PortfolioContent = {
 
   skills: {
     sectionTitle: "Skills",
+    subtitle: "Tecnologias e ferramentas que uso no dia-a-dia para construir sistemas robustos.",
     categories: {
       languages: "Languages & Runtimes",
       backend: "Backend Frameworks",
