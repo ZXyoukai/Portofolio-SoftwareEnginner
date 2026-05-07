@@ -141,6 +141,18 @@ body {
   animation: fade-in-up 0.5s ease forwards;
 }
 
+/* ─── Project card entrance (staggered on filter change) ─────────────────── */
+
+@keyframes card-appear {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-card-appear {
+  animation: card-appear 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* `both` = fill-mode forwards+backwards — respects animation-delay correctly */
+}
+
 /* ─── Marquee (Skills section) ───────────────────────────────────────────── */
 
 @keyframes marquee-left {

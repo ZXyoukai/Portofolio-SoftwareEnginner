@@ -38,11 +38,11 @@ export default function Projects() {
           subtitle={t.projects.subtitle}
         />
 
-        {/* ── Filter tabs ──────────────────────────────────────── */}
+        {/* ── Filter tabs — editorial underline style ───────────── */}
         <div
           role="tablist"
           aria-label="Filter projects by type"
-          className="flex flex-wrap justify-center gap-2 mb-10"
+          className="flex flex-wrap gap-x-6 gap-y-2 mb-10"
         >
           {filters.map(({ key, label }) => (
             <button
@@ -51,28 +51,45 @@ export default function Projects() {
               aria-selected={active === key}
               onClick={() => setActive(key)}
               className={cn(
-                "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-150",
+                "pb-2 text-sm font-medium border-b-2 transition-all duration-200",
+                "focus-visible:outline-2 focus-visible:outline-offset-2",
                 active === key
-                  ? "bg-[var(--accent)] text-white shadow-sm shadow-[var(--accent)]/30"
-                  : "bg-[var(--bg-card)] text-[var(--fg-muted)] hover:text-[var(--fg-base)] border border-[var(--border)] hover:border-[var(--accent)]/30"
+                  ? "text-[var(--fg-base)] border-[var(--accent)]"
+                  : [
+                      "text-[var(--fg-subtle)] border-transparent",
+                      "hover:text-[var(--fg-muted)] hover:border-[var(--border-strong)]",
+                    ]
               )}
             >
               {label}
             </button>
           ))}
+
+          {/* Visible project count — understated context */}
+          <span className="ml-auto self-center text-xs text-[var(--fg-subtle)] tabular-nums">
+            {visible.length}
+          </span>
         </div>
 
-        {/* ── Project grid ─────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visible.map((project) => (
-            <ProjectCard
+        {/* ── Project grid — remounts on filter change for stagger ── */}
+        <div
+          key={active}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          {visible.map((project, i) => (
+            <div
               key={project.id}
-              project={project}
-              lang={lang}
-              githubRepo={null}
-              viewOnGithub={t.projects.viewOnGithub}
-              githubComingSoon={t.projects.githubComingSoon}
-            />
+              className="animate-card-appear"
+              style={{ animationDelay: `${i * 70}ms` }}
+            >
+              <ProjectCard
+                project={project}
+                lang={lang}
+                githubRepo={null}
+                viewOnGithub={t.projects.viewOnGithub}
+                githubComingSoon={t.projects.githubComingSoon}
+              />
+            </div>
           ))}
         </div>
       </div>
