@@ -15,7 +15,9 @@ import {
 import { useLanguage } from "@/app/hooks/useLanguage";
 import SectionHeader from "@/app/components/ui/SectionHeader";
 import ScrollReveal from "@/app/components/ui/ScrollReveal";
+import photo from "@/public/photo.png";
 import { cn } from "@/app/lib/utils";
+import Image from "next/image";
 
 const SOFT_SKILL_ICONS = [Zap, BookOpen, Users, MessageSquare, Target, Clock];
 
@@ -62,9 +64,11 @@ export default function About() {
                     "flex items-center justify-center overflow-hidden"
                   )}
                 >
-                  <span className="text-5xl font-bold font-mono text-[var(--accent)] select-none">
-                    DGF
-                  </span>
+                  <Image
+                    src={photo}
+                    alt="Profile photo"
+                    className="w-full h-full object-cover rounded-md"
+                  />
                   <div
                     aria-hidden="true"
                     className="absolute bottom-0 right-0 w-20 h-20 bg-[var(--accent)] opacity-15"

@@ -32,9 +32,9 @@ interface FormState {
 
 const inputCls = cn(
   "w-full px-0 py-2.5 text-sm",
-  "bg-transparent border-b-2 border-[var(--border)]",
+  "bg-transparent rounded-none border-b-2 border-[var(--border)]",
   "text-[var(--fg-base)] placeholder:text-[var(--fg-subtle)]",
-  "focus:outline-none focus:border-[var(--accent)]",
+  "focus:outline-none focus:border-b-0 focus:border-[var(--accent)]",
   "transition-colors duration-200"
 );
 
