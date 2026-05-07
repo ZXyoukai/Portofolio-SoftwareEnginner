@@ -55,13 +55,7 @@ export default function Navbar() {
         className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
       >
         {/* Logo / initials */}
-        <a
-          href="#"
-          aria-label="Back to top"
-          className="font-mono font-bold text-lg text-[var(--accent)] hover:opacity-80 transition-opacity"
-        >
-          DGF<span className="text-[var(--fg-muted)]">.</span>
-        </a>
+        
 
         {/* Desktop nav links */}
         <ul className="hidden md:flex items-center gap-6" role="list">
