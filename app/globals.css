@@ -153,6 +153,39 @@ body {
   /* `both` = fill-mode forwards+backwards — respects animation-delay correctly */
 }
 
+/* ─── Scroll Reveal — viewport entrance animation ────────────────────────── */
+/*
+ * Direction is encoded via CSS custom properties set inline per element:
+ *   --reveal-x  →  initial horizontal offset (default 0px)
+ *   --reveal-y  →  initial vertical offset   (default 22px, i.e. "up" motion)
+ *   --reveal-delay → stagger delay
+ *
+ * The element starts at translate(--reveal-x, --reveal-y) with opacity 0,
+ * and transitions to translate(0, 0) with opacity 1 when .is-visible is added.
+ */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate(var(--reveal-x, 0px), var(--reveal-y, 22px));
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.55s;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate(0px, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    transition: none;
+    opacity: 1;
+    transform: translate(0px, 0px);
+  }
+}
+
 /* ─── Marquee (Skills section) ───────────────────────────────────────────── */
 
 @keyframes marquee-left {

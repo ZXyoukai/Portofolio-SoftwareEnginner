@@ -4,15 +4,14 @@ import { useLanguage } from "@/app/hooks/useLanguage";
 import { skillGroups } from "@/app/content/skills";
 import { SKILL_ICON_MAP } from "@/app/content/skillIcons";
 import SectionHeader from "@/app/components/ui/SectionHeader";
+import ScrollReveal from "@/app/components/ui/ScrollReveal";
 import type { Skill } from "@/app/types";
 
 // ── Row configuration ───────────────────────────────────────────────────────
-// Three rows each combining related categories; alternating scroll direction
-// gives visual depth without being overwhelming.
 interface RowConfig {
   skills: Skill[];
   direction: "left" | "right";
-  duration: number; // seconds
+  duration: number;
 }
 
 const ROW_CONFIGS: Readonly<RowConfig[]> = [
@@ -52,7 +51,6 @@ function SkillPill({ skill }: Readonly<{ skill: Skill }>) {
   return (
     <div
       className={[
-        // Geometric pill: left accent stripe, square corners, no box border
         "inline-flex items-center gap-2.5 px-4 py-2.5",
         "bg-[var(--bg-card)] border-l-2 border-[var(--accent)]/30",
         "hover:border-[var(--accent)] hover:bg-[var(--bg-subtle)]",
@@ -79,12 +77,9 @@ interface MarqueeRowProps {
 }
 
 function MarqueeRow({ skills, direction, duration }: Readonly<MarqueeRowProps>) {
-  // Duplicate items so the second copy seamlessly follows the first
   const doubled = [...skills, ...skills];
 
   return (
-    // aria-hidden: the marquee is purely decorative; skills are already
-    // communicated via the section heading and visible text in each pill.
     <div className="relative overflow-hidden group py-1" aria-hidden="true">
       {/* Left fade mask */}
       <div
@@ -106,7 +101,6 @@ function MarqueeRow({ skills, direction, duration }: Readonly<MarqueeRowProps>) 
         }}
       >
         {doubled.map((skill, i) => (
-          // key: index-suffixed to prevent conflicts between the two copies
           <SkillPill key={`${skill.name}-${i}`} skill={skill} />
         ))}
       </div>
@@ -125,23 +119,26 @@ export default function Skills() {
       aria-label={t.skills.sectionTitle}
       className="py-24 overflow-hidden"
     >
-      {/* Centred header */}
+      {/* Header */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          title={t.skills.sectionTitle}
-          subtitle={t.skills.subtitle}
-        />
+        <ScrollReveal>
+          <SectionHeader
+            title={t.skills.sectionTitle}
+            subtitle={t.skills.subtitle}
+          />
+        </ScrollReveal>
       </div>
 
-      {/* Three full-bleed marquee strips */}
+      {/* Three marquee rows — staggered fade-in as section enters viewport */}
       <div className="flex flex-col gap-4">
         {ROW_CONFIGS.map((row, i) => (
-          <MarqueeRow
-            key={i}
-            skills={row.skills}
-            direction={row.direction}
-            duration={row.duration}
-          />
+          <ScrollReveal key={i} delay={i * 110} direction="fade">
+            <MarqueeRow
+              skills={row.skills}
+              direction={row.direction}
+              duration={row.duration}
+            />
+          </ScrollReveal>
         ))}
       </div>
     </section>

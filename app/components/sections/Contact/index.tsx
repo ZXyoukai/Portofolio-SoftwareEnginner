@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Mail, Phone, Send, CheckCircle, MapPin } from "lucide-react";
 import { useLanguage } from "@/app/hooks/useLanguage";
 import SectionHeader from "@/app/components/ui/SectionHeader";
+import ScrollReveal from "@/app/components/ui/ScrollReveal";
 import { cn } from "@/app/lib/utils";
 import { EMAIL, LINKEDIN_URL } from "@/app/lib/constants";
 
@@ -29,7 +30,6 @@ interface FormState {
   message: string;
 }
 
-// Underline-style inputs: no box border, no rounded corners
 const inputCls = cn(
   "w-full px-0 py-2.5 text-sm",
   "bg-transparent border-b-2 border-[var(--border)]",
@@ -63,83 +63,84 @@ export default function Contact() {
       className="py-20 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-5xl mx-auto">
-        <SectionHeader title={t.contact.sectionTitle} subtitle={t.contact.subtitle} />
+
+        {/* ── Section header slides up ───────────────────────── */}
+        <ScrollReveal>
+          <SectionHeader title={t.contact.sectionTitle} subtitle={t.contact.subtitle} />
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10">
 
-          {/* ── Left info panel — thick left accent stripe, square corners ── */}
-          <div
-            className={cn(
-              "lg:col-span-2 p-6",
-              "bg-[var(--bg-subtle)] border-l-4 border-[var(--accent)]/50",
-              "flex flex-col gap-5"
-            )}
-          >
-            {/* Availability dot + title */}
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" />
-                <span className="text-xs font-semibold text-[var(--success)]">Available</span>
-              </div>
-              <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-                {t.contact.subtitle}
-              </p>
-            </div>
-
-            {/* Divider */}
-            <div className="border-t border-[var(--border)]" />
-
-            {/* Contact rows */}
-            <div className="flex flex-col gap-3">
-              {/* Location */}
-              <div className="flex items-center gap-3 text-sm text-[var(--fg-muted)]">
-                <MapPin size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
-                <span>{t.contact.location}</span>
+          {/* ── Left info panel — slides in from the left ─────── */}
+          <ScrollReveal direction="left" delay={80} className="lg:col-span-2">
+            <div
+              className={cn(
+                "p-6",
+                "bg-[var(--bg-subtle)] border-l-4 border-[var(--accent)]/50",
+                "flex flex-col gap-5"
+              )}
+            >
+              {/* Availability dot + title */}
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" />
+                  <span className="text-xs font-semibold text-[var(--success)]">Available</span>
+                </div>
+                <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+                  {t.contact.subtitle}
+                </p>
               </div>
 
-              {/* Email */}
-              <a
-                href={`mailto:${EMAIL}`}
-                className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors group"
-                aria-label={`Email: ${EMAIL}`}
-              >
-                <Mail size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
-                <span className="truncate">{EMAIL}</span>
-              </a>
+              {/* Divider */}
+              <div className="border-t border-[var(--border)]" />
 
-              {/* Phone */}
-              <a
-                href="tel:+244957070303"
-                className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
-                aria-label="Phone: +244 957 070 303"
-              >
-                <Phone size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
-                <span>+244 957 070 303</span>
-              </a>
+              {/* Contact rows */}
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3 text-sm text-[var(--fg-muted)]">
+                  <MapPin size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                  <span>{t.contact.location}</span>
+                </div>
 
-              {/* LinkedIn */}
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
-                aria-label="LinkedIn (opens in new tab)"
-              >
-                <LinkedinMark size={14} />
-                <span className="truncate">linkedin.com/in/domingos-germano-franco</span>
-              </a>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors group"
+                  aria-label={`Email: ${EMAIL}`}
+                >
+                  <Mail size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                  <span className="truncate">{EMAIL}</span>
+                </a>
+
+                <a
+                  href="tel:+244957070303"
+                  className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+                  aria-label="Phone: +244 957 070 303"
+                >
+                  <Phone size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                  <span>+244 957 070 303</span>
+                </a>
+
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+                  aria-label="LinkedIn (opens in new tab)"
+                >
+                  <LinkedinMark size={14} />
+                  <span className="truncate">linkedin.com/in/domingos-germano-franco</span>
+                </a>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          {/* ── Right: form ──────────────────────────────────────────── */}
-          <div className="lg:col-span-3">
+          {/* ── Right form — slides in from the right ─────────── */}
+          <ScrollReveal direction="right" delay={160} className="lg:col-span-3">
             {sent ? (
               <div
                 role="status"
                 aria-live="polite"
                 className={cn(
                   "h-full min-h-[260px] flex flex-col items-center justify-center gap-3",
-                  // Success state: green left stripe, no box border
                   "bg-[var(--bg-subtle)] border-l-4 border-[var(--success)] p-8 text-center"
                 )}
               >
@@ -155,7 +156,6 @@ export default function Contact() {
                 aria-label="Contact form"
                 className="flex flex-col gap-6"
               >
-                {/* Name + Email side by side on md+ */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="c-name" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-2">
@@ -191,7 +191,6 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* Message */}
                 <div>
                   <label htmlFor="c-message" className="block text-[11px] font-semibold uppercase tracking-widest text-[var(--fg-subtle)] mb-2">
                     {t.contact.form.message}
@@ -208,7 +207,6 @@ export default function Contact() {
                   />
                 </div>
 
-                {/* Submit — square, no border */}
                 <button
                   type="submit"
                   className={cn(
@@ -225,7 +223,8 @@ export default function Contact() {
                 </button>
               </form>
             )}
-          </div>
+          </ScrollReveal>
+
         </div>
       </div>
     </section>
