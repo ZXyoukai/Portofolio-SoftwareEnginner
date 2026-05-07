@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!--
+    Domingos Germano Franco — Personal brand mark
+    Letterform "D" in brand accent green (#68a063) on near-black forest background.
+    fill-rule="evenodd" punches the inner bowl as a transparent cutout.
+    Designed for crisp rendering at 16 × 16 px through any display size.
+  -->
+
+  <!-- Background: near-black with deep forest-green tint -->
+  <rect width="32" height="32" fill="#0d1a0b"/>
+
+  <!--
+    D letterform — two subpaths, evenodd fill rule:
+      1. Outer silhouette: left stem + top/bottom bezier arcs
+      2. Inner bowl cutout: punches the hollow inside the D
+  -->
+  <path
+    fill="#68a063"
+    fill-rule="evenodd"
+    d="
+      M8,6
+      L13,6
+      C22,6 24,10 24,16
+      C24,22 22,26 13,26
+      L8,26
+      Z
+
+      M12,10
+      L13,10
+      C18,10 19,12 19,16
+      C19,20 18,22 13,22
+      L12,22
+      Z
+    "
+  />
+</svg>
