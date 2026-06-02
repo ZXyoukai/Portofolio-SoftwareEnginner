@@ -137,18 +137,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── Scroll cue ─────────────────────────────────────────────────── */}
-      <a
-        href="#about"
-        aria-label="Scroll to About section"
-        className={cn(
-          "absolute bottom-8 left-1/2 -translate-x-1/2",
-          "text-[var(--fg-subtle)] hover:text-[var(--accent)] transition-colors",
-          "animate-bounce"
-        )}
-      >
-        <ArrowDown size={20} aria-hidden="true" />
-      </a>
+      
     </section>
   );
 }

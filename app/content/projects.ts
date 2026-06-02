@@ -123,6 +123,66 @@ export const projects: Project[] = [
     imageUrl: null,
     featured: false,
   },
+  {
+    id: "42hub",
+    title: "42Hub — Events & Hackathons Platform",
+    description: {
+      pt: "Plataforma de gestão de eventos e hackathons desenvolvida no âmbito do projecto Transcender da 42 Luanda. Centraliza inscrições, equipas, desafios e resultados com painel de administração em tempo real.",
+      en: "Event and hackathon management platform built as part of 42 Luanda's Transcender project. Centralises registrations, teams, challenges and results with a real-time admin dashboard.",
+    },
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "Next.js", "REST API", "Docker"],
+    type: "fullstack",
+    githubUrl: null,
+    hasArchDiagram: true,
+    archLayers: [
+      { label: "Frontend", color: "bg-blue-500/15 border-blue-500/30 text-blue-400", items: ["Next.js", "Admin Dashboard"] },
+      { label: "API", color: "bg-violet-500/15 border-violet-500/30 text-violet-400", items: ["NestJS REST API", "Auth / JWT"] },
+      { label: "Domain", color: "bg-amber-500/15 border-amber-500/30 text-amber-400", items: ["Events", "Teams", "Hackathons"] },
+      { label: "Storage", color: "bg-emerald-500/15 border-emerald-500/30 text-emerald-400", items: ["PostgreSQL", "File Storage"] },
+    ],
+    imageUrl: null,
+    featured: true,
+  },
+  {
+    id: "42route",
+    title: "42Route — Transport & Route Management",
+    description: {
+      pt: "Aplicação de gestão de rotas e controlo de transportes desenvolvida para a 42 Luanda. Permite planeamento de rotas, acompanhamento de frotas em tempo real e geração de relatórios de desempenho operacional.",
+      en: "Route management and transport control application developed for 42 Luanda. Enables route planning, real-time fleet tracking and operational performance report generation.",
+    },
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "React", "Maps API", "WebSocket"],
+    type: "fullstack",
+    githubUrl: null,
+    hasArchDiagram: true,
+    archLayers: [
+      { label: "Client", color: "bg-blue-500/15 border-blue-500/30 text-blue-400", items: ["React Web App", "Live Map View"] },
+      { label: "API", color: "bg-violet-500/15 border-violet-500/30 text-violet-400", items: ["NestJS REST API", "WebSocket Feed"] },
+      { label: "Engine", color: "bg-orange-500/15 border-orange-500/30 text-orange-400", items: ["Route Planner", "Fleet Tracker"] },
+      { label: "Storage", color: "bg-emerald-500/15 border-emerald-500/30 text-emerald-400", items: ["PostgreSQL", "Maps API"] },
+    ],
+    imageUrl: null,
+    featured: true,
+  },
+  {
+    id: "kenda-app",
+    title: "Kenda App — Cargo Mobility",
+    description: {
+      pt: "Aplicativo de mobilidade e transportação de cargas focado no transporte com motorizadas de 3 rodas (Kendas), muito frequentes em Angola. Liga clientes a condutores próximos com rastreio em tempo real e gestão de entregas.",
+      en: "Cargo mobility application focused on 3-wheel motorcycle (Kenda) transport, widely used in Angola. Connects customers to nearby drivers with real-time tracking and delivery management.",
+    },
+    stack: ["React Native", "TypeScript", "NestJS", "PostgreSQL", "Maps API", "WebSocket"],
+    type: "fullstack",
+    githubUrl: null,
+    hasArchDiagram: true,
+    archLayers: [
+      { label: "Mobile", color: "bg-blue-500/15 border-blue-500/30 text-blue-400", items: ["React Native", "Customer & Driver App"] },
+      { label: "API", color: "bg-violet-500/15 border-violet-500/30 text-violet-400", items: ["NestJS REST API", "WebSocket Feed"] },
+      { label: "Services", color: "bg-amber-500/15 border-amber-500/30 text-amber-400", items: ["Matching Engine", "Live Tracking"] },
+      { label: "Storage", color: "bg-emerald-500/15 border-emerald-500/30 text-emerald-400", items: ["PostgreSQL", "Maps / Geolocation"] },
+    ],
+    imageUrl: null,
+    featured: true,
+  },
 ];
 
 // ─── Experience ───────────────────────────────────────────────────────────

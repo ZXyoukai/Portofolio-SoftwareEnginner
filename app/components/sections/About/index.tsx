@@ -15,7 +15,7 @@ import {
 import { useLanguage } from "@/app/hooks/useLanguage";
 import SectionHeader from "@/app/components/ui/SectionHeader";
 import ScrollReveal from "@/app/components/ui/ScrollReveal";
-import photo from "@/public/photo.png";
+import photo from "@/public/photos.png";
 import { cn } from "@/app/lib/utils";
 import Image from "next/image";
 
@@ -59,7 +59,7 @@ export default function About() {
                 <div
                   aria-label="Profile photo placeholder"
                   className={cn(
-                    "relative w-48 h-48 sm:w-56 sm:h-56",
+                    "relative w-64 h-64 sm:w-64 sm:h-64",
                     "bg-[var(--bg-card)]",
                     "flex items-center justify-center overflow-hidden"
                   )}
@@ -71,11 +71,11 @@ export default function About() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute bottom-0 right-0 w-20 h-20 bg-[var(--accent)] opacity-15"
+                    className="absolute bottom-0 right-0 w-28 h-28 bg-[var(--accent)] opacity-10"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute top-0 left-0 w-8 h-8 bg-[var(--accent)] opacity-10"
+                    className="absolute top-0 left-0 w-28 h-28 bg-[var(--accent)] opacity-10"
                   />
                 </div>
               </div>
