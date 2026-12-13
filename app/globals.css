@@ -1,210 +1,313 @@
 @import "tailwindcss";
 
-/* ─── Design Tokens ──────────────────────────────────────────────────────── */
+/* Paper and ink carry the page. Clay is reserved for drawings and interaction. */
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Backgrounds */
-  --bg-base:        #ffffff;
-  --bg-subtle:      #f8f9fa;
-  --bg-card:        #f1f3f5;
-
-  /* Foregrounds */
-  --fg-base:        #0f1117;
-  --fg-muted:       #4b5563;
-  --fg-subtle:      #9ca3af;
-
-  /* Accent — Node.js Green */
-  --accent:         #3a7d34;
-  --accent-hover:   #2d6128;
-  --accent-subtle:  #edf7ec;
-
-  /* Border */
-  --border:         #e5e7eb;
-  --border-strong:  #d1d5db;
-
-  /* Status */
-  --success:        #10b981;
-  --warning:        #f59e0b;
-  --error:          #ef4444;
+  --ink: #24231f;
+  --paper: #f6f3eb;
+  --clay-dark: #8d472e;
+  --clay-light: #dfa788;
 }
 
-.dark {
-  /* Backgrounds */
-  --bg-base:        #0d0f14;
-  --bg-subtle:      #141720;
-  --bg-card:        #1c2030;
-
-  /* Foregrounds */
-  --fg-base:        #f1f3f9;
-  --fg-muted:       #9ca3af;
-  --fg-subtle:      #6b7280;
-
-  /* Accent — Node.js Green (brighter on dark background) */
-  --accent:         #68a063;
-  --accent-hover:   #7db977;
-  --accent-subtle:  #162916;
-
-  /* Border */
-  --border:         #1f2937;
-  --border-strong:  #374151;
+:root {
+  color-scheme: light;
+  --bg-base: var(--paper);
+  --bg-card: color-mix(in oklab, var(--paper), var(--ink) 4%);
+  --bg-press: color-mix(in oklab, var(--paper), var(--ink) 9%);
+  --fg-base: var(--ink);
+  --fg-muted: color-mix(in oklab, var(--ink) 73%, var(--paper));
+  --signal: var(--clay-dark);
+  --signal-hover: var(--ink);
+  --signal-fill: var(--ink);
+  --signal-fill-hover: var(--clay-dark);
+  --signal-on: var(--paper);
+  --border: color-mix(in oklab, var(--paper), var(--ink) 19%);
+  --border-strong: color-mix(in oklab, var(--paper), var(--ink) 49%);
 }
 
-/* ─── Tailwind v4 Theme Mapping ──────────────────────────────────────────── */
+.dark,
+.ground-night {
+  color-scheme: dark;
+  --bg-base: var(--ink);
+  --bg-card: color-mix(in oklab, var(--ink), var(--paper) 6%);
+  --bg-press: color-mix(in oklab, var(--ink), var(--paper) 11%);
+  --fg-base: var(--paper);
+  --fg-muted: color-mix(in oklab, var(--paper) 73%, var(--ink));
+  --signal: var(--clay-light);
+  --signal-hover: var(--paper);
+  --signal-fill: var(--paper);
+  --signal-fill-hover: var(--clay-light);
+  --signal-on: var(--ink);
+  --border: color-mix(in oklab, var(--ink), var(--paper) 21%);
+  --border-strong: color-mix(in oklab, var(--ink), var(--paper) 55%);
+}
+
+:root {
+  --bar: 4.25rem;
+  --ease-out-trace: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-micro: 120ms;
+  --duration-color: 180ms;
+  --duration-fast: 180ms;
+  --duration-theme: 480ms;
+  --duration-sona: 5s;
+  --duration-sona-swap: 1.4s;
+  --motion-pop: 8px;
+}
 
 @theme inline {
-  /* Fonts */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-  /* Colors mapped to CSS variables */
-  --color-bg-base:       var(--bg-base);
-  --color-bg-subtle:     var(--bg-subtle);
-  --color-bg-card:       var(--bg-card);
-
-  --color-fg-base:       var(--fg-base);
-  --color-fg-muted:      var(--fg-muted);
-  --color-fg-subtle:     var(--fg-subtle);
-
-  --color-accent:        var(--accent);
-  --color-accent-hover:  var(--accent-hover);
-  --color-accent-subtle: var(--accent-subtle);
-
-  --color-border:        var(--border);
+  --font-sans: var(--font-funnel-sans), "Arial", sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --container-page: 72rem;
+  --spacing-bar: var(--bar);
+  --color-bg-base: var(--bg-base);
+  --color-bg-card: var(--bg-card);
+  --color-bg-press: var(--bg-press);
+  --color-fg-base: var(--fg-base);
+  --color-fg-muted: var(--fg-muted);
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+  --color-signal-fill: var(--signal-fill);
+  --color-signal-fill-hover: var(--signal-fill-hover);
+  --color-signal-on: var(--signal-on);
+  --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-display: clamp(2.75rem, 7.5vw, 6.75rem);
+  --text-display--line-height: 0.99;
+  --text-display--letter-spacing: -0.055em;
+  --text-display--font-weight: 400;
+  --text-title: clamp(2.125rem, 4vw, 3.25rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 500;
+  --text-project: clamp(2.375rem, 4.4vw, 3.375rem);
+  --text-project--line-height: 1.04;
+  --text-project--letter-spacing: -0.025em;
+  --text-project--font-weight: 500;
+  --text-heading: 1.5625rem;
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.015em;
+  --text-heading--font-weight: 500;
+  --text-kicker: 1rem;
+  --text-kicker--line-height: 1.4;
+  --text-kicker--font-weight: 500;
+  --text-telemetry: 0.9375rem;
+  --text-telemetry--line-height: 1.45;
 }
 
-/* ─── Base Styles ────────────────────────────────────────────────────────── */
+@utility duration-micro {
+  transition-duration: var(--duration-micro);
+}
+@utility duration-color {
+  transition-duration: var(--duration-color);
+}
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+}
+@utility duration-theme {
+  transition-duration: var(--duration-theme);
+}
+@utility ease-emphasized {
+  transition-timing-function: var(--ease-emphasized);
+}
+@utility ease-standard {
+  transition-timing-function: var(--ease-standard);
+}
+@utility ease-exit {
+  transition-timing-function: var(--ease-exit);
+}
+
+/* z: navbar & mobile bar 60 · palette 80 · skip 90 */
 
 html {
-  scroll-behavior: smooth;
-}
-
-/* ─── Scroll Margin — offset for sticky navbar (64px) ───────────────────── */
-
-section[id] {
-  scroll-margin-top: 64px;
+  background-color: var(--bg-base);
+  color: var(--fg-base);
 }
 
 body {
   background-color: var(--bg-base);
   color: var(--fg-base);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Focus Visible ──────────────────────────────────────────────────────── */
-
-*:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+section[id] {
+  scroll-margin-top: var(--bar);
 }
 
-/* ─── Scrollbar (webkit) ─────────────────────────────────────────────────── */
+.ground-night {
+  background-color: var(--bg-base);
+  color: var(--fg-base);
+}
+
+.sona-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sona-dot {
+  fill: currentColor;
+}
+
+/* pathLength is 1, so the dash covers the whole line and then retreats. */
+.sona-draw .sona-line {
+  stroke-dasharray: 1.3;
+  animation: sona-draw var(--duration-sona) cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+/* Shown again: a shorter stroke, so switching project stays quick. */
+.sona-swap .sona-line {
+  stroke-dasharray: 1.3;
+  animation: sona-draw var(--duration-sona-swap) cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+@keyframes sona-draw {
+  from {
+    stroke-dashoffset: 1.3;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+::selection {
+  background-color: var(--signal);
+  color: var(--bg-base);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
 
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-subtle);
+  background: var(--bg-base);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
   border-radius: 3px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--fg-subtle);
+
+.measure {
+  max-width: 62ch;
+  line-height: 1.6;
 }
 
-/* ─── Selection ──────────────────────────────────────────────────────────── */
+.trace-link {
+  color: var(--signal);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition-property: color;
+  transition-duration: var(--duration-color);
+  transition-timing-function: var(--ease-standard);
+}
 
-::selection {
-  background-color: var(--accent-subtle);
+.trace-link:hover {
+  color: var(--signal-hover);
+}
+
+.field-line {
+  width: 100%;
+  margin: 0;
+  padding: 0.6875rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
   color: var(--fg-base);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition-property: border-color;
+  transition-duration: var(--duration-color);
+  transition-timing-function: var(--ease-standard);
 }
 
-/* ─── Keyframes ──────────────────────────────────────────────────────────── */
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.5s ease forwards;
-}
-
-/* ─── Project card entrance (staggered on filter change) ─────────────────── */
-
-@keyframes card-appear {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.animate-card-appear {
-  animation: card-appear 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-  /* `both` = fill-mode forwards+backwards — respects animation-delay correctly */
-}
-
-/* ─── Scroll Reveal — viewport entrance animation ────────────────────────── */
-/*
- * Direction is encoded via CSS custom properties set inline per element:
- *   --reveal-x  →  initial horizontal offset (default 0px)
- *   --reveal-y  →  initial vertical offset   (default 22px, i.e. "up" motion)
- *   --reveal-delay → stagger delay
- *
- * The element starts at translate(--reveal-x, --reveal-y) with opacity 0,
- * and transitions to translate(0, 0) with opacity 1 when .is-visible is added.
- */
-
-.scroll-reveal {
-  opacity: 0;
-  transform: translate(var(--reveal-x, 0px), var(--reveal-y, 22px));
-  transition-property: opacity, transform;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  transition-duration: 0.55s;
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.scroll-reveal.is-visible {
+.field-line::placeholder {
+  color: var(--fg-muted);
   opacity: 1;
-  transform: translate(0px, 0px);
+}
+
+.field-line:focus-visible {
+  border-color: var(--signal);
+}
+
+.field-line[aria-invalid="true"] {
+  border-color: var(--signal);
+}
+
+.field-line:disabled {
+  color: var(--fg-muted);
+}
+
+.trace-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-card);
+  padding: 1.5rem;
+  transition-property: border-color;
+  transition-duration: var(--duration-color);
+  transition-timing-function: var(--ease-standard);
+}
+
+.trace-card:hover {
+  border-color: var(--border-strong);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.is-theme-changing body {
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
-    transition: none;
-    opacity: 1;
-    transform: translate(0px, 0px);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
 
-/* ─── Marquee (Skills section) ───────────────────────────────────────────── */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-@keyframes marquee-right {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
-
-/* Pause on hover (applied via group-hover in Tailwind) */
-.marquee-strip {
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-strip {
-    animation: none !important;
+  .sona-draw .sona-line,
+  .sona-swap .sona-line {
+    stroke-dasharray: none;
+    animation: none;
   }
 }

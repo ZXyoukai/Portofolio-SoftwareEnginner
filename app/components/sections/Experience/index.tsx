@@ -1,43 +1,36 @@
-"use client";
-
-import { useLanguage } from "@/app/hooks/useLanguage";
-import { experiences } from "@/app/content/projects";
+import ExperienceFigures from "@/app/components/sections/Experience/ExperienceFigures";
+import JobEntry from "@/app/components/sections/Experience/JobEntry";
 import SectionHeader from "@/app/components/ui/SectionHeader";
-import ScrollReveal from "@/app/components/ui/ScrollReveal";
-import TimelineItem from "@/app/components/sections/Experience/TimelineItem";
+import TraceSection from "@/app/components/ui/TraceSection";
+import type { ExperienceProps } from "@/app/types/sections";
 
-export default function Experience() {
-  const { t } = useLanguage();
-
+export default function Experience({
+  lang,
+  copy,
+  jobs,
+  metrics,
+  projectCount,
+  technologyCount,
+}: Readonly<ExperienceProps>) {
   return (
-    <section
-      id="experience"
-      aria-label={t.experience.sectionTitle}
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-[var(--bg-subtle)]"
-    >
-      <div className="max-w-3xl mx-auto">
-
-        {/* ── Section header slides up ───────────────────────── */}
-        <ScrollReveal>
-          <SectionHeader title={t.experience.sectionTitle} align="left" />
-        </ScrollReveal>
-
-        {/* ── Timeline items slide in from left, staggered ───── */}
-        <div role="list" aria-label="Work experience timeline">
-          {experiences.map((item, idx) => (
-            <div key={item.id} role="listitem">
-              <ScrollReveal direction="left" delay={idx * 120}>
-                <TimelineItem
-                  item={item}
-                  present={t.experience.present}
-                  isLast={idx === experiences.length - 1}
-                />
-              </ScrollReveal>
-            </div>
-          ))}
+    <TraceSection id="experience" label={copy.title}>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+        <div>
+          <SectionHeader title={copy.title} className="mb-4" />
+          <p className="max-w-[24em] text-lg text-pretty text-fg-muted">{copy.subtitle}</p>
+          <ExperienceFigures
+            metrics={metrics}
+            projectCount={projectCount}
+            technologyCount={technologyCount}
+            className="mt-9"
+          />
         </div>
-
+        <ol className="border-b border-border">
+          {jobs.map((job) => (
+            <JobEntry key={job.id} job={job} lang={lang} detailsLabel={copy.details} />
+          ))}
+        </ol>
       </div>
-    </section>
+    </TraceSection>
   );
 }

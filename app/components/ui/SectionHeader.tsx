@@ -1,50 +1,21 @@
 import { cn } from "@/app/lib/utils";
 
-interface SectionHeaderProps {
+export interface SectionHeaderProps {
   title: string;
-  subtitle?: string;
-  align?: "left" | "center";
+  headingId?: string;
   className?: string;
 }
 
 export default function SectionHeader({
   title,
-  subtitle,
-  align = "center",
+  headingId,
   className,
 }: Readonly<SectionHeaderProps>) {
   return (
-    <div
-      className={cn(
-        "mb-12 md:mb-16",
-        align === "center" && "text-center",
-        className
-      )}
-    >
-      <h2
-        className={cn(
-          "text-3xl md:text-4xl font-bold tracking-tight text-[var(--fg-base)]",
-          align === "center" && "mx-auto"
-        )}
-      >
+    <header className={cn("mb-10", className)}>
+      <h2 id={headingId} className="font-display text-title text-balance text-fg-base">
         {title}
       </h2>
-      {subtitle && (
-        <p
-          className={cn(
-            "mt-4 text-base md:text-lg text-[var(--fg-muted)] max-w-2xl",
-            align === "center" && "mx-auto"
-          )}
-        >
-          {subtitle}
-        </p>
-      )}
-      <div
-        className={cn(
-          "mt-4 h-1 w-12 rounded-full bg-[var(--accent)]",
-          align === "center" && "mx-auto"
-        )}
-      />
-    </div>
+    </header>
   );
 }

@@ -1,46 +1,159 @@
-import type { PortfolioContent } from "@/app/types";
+import type { Dictionary } from "@/app/types/dictionary";
 
-export const pt: PortfolioContent = {
+export const pt = {
+  meta: {
+    title: "Domingos Germano Franco — Backend em Luanda",
+    description:
+      "Backend em Luanda. APIs NestJS na Bulir, testes de carga com k6, AWS e New Relic. Projectos de software da 42 Luanda.",
+    ogTitle: "Backend que se mede antes de ir a produção.",
+    ogDescription:
+      "Domingos Germano Franco, backend em Luanda. NestJS, k6, AWS, New Relic. GitHub: ZXyoukai.",
+  },
+  common: { opensInNewTab: "abre num novo separador" },
+  navbar: {
+    ariaLabel: "Navegação principal",
+    skipToContent: "Saltar para o conteúdo",
+    logoAriaLabel: "Domingos Franco, início",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
+    search: "Procurar",
+  },
+  themeToggle: { label: "Alternar tema" },
+  languageToggle: {
+    groupLabel: "Escolher idioma",
+    options: {
+      pt: { short: "PT", name: "Português" },
+      en: { short: "EN", name: "English" },
+    },
+  },
   nav: {
-    about: "Sobre",
-    skills: "Skills",
+    work: "Trabalho",
     experience: "Experiência",
-    projects: "Projectos",
-    architecture: "Arquitectura",
-    education: "Educação",
+    skills: "Competências",
+    path: "Percurso",
     contact: "Contacto",
   },
-
   hero: {
-    greeting: "ZXyoukai",
     name: "Domingos Germano Franco",
     title: "Software Engineer · Backend Developer",
+    byline: "Engenharia de software · Luanda, Angola",
     tagline:
-      "Construo sistemas backend sólidos e escaláveis — de APIs de alta performance a infraestrutura cloud, com foco em qualidade, segurança e impacto real.",
+      "Trabalho em backend na Bulir Technology. Desenvolvo APIs em NestJS e testo-as com k6 para perceber como respondem quando a carga sobe.",
+    availabilityStatus: "Disponível para oportunidades remotas e presenciais",
     cta: {
-      downloadCv: "Download CV",
+      projects: "Ver projectos",
+      contact: "Contacto",
       github: "GitHub",
-      contact: "Contactar",
+      downloadCv: "Descarregar CV",
     },
   },
-
-  about: {
-    sectionTitle: "Sobre Mim",
-    summary:
-      "Software Engineer com +5 anos de experiência no desenvolvimento de aplicações sólidas e performáticas, cobrindo backend, infraestrutura cloud e garantia de qualidade. Experiente em arquitecturas full-stack web e mobile, aplicando princípios de System Design e boas práticas de Cyber Security ao longo de todo o ciclo de desenvolvimento. Comprovada capacidade na implementação de testes de carga e unitários, monitoramento em tempo real (New Relic), pipelines CI/CD e integração com diferentes sistemas — preferencialmente em ambientes Linux.",
-    metrics: {
-      yearsExp: "+5",
-      companies: "3",
-      hackathons: "3",
-      techs: "+10",
+  metrics: {
+    ariaLabel: "Números do perfil",
+    yearsValue: "Quase 4",
+    yearsLabel: "anos",
+    projectsLabel: "projectos",
+    technologiesLabel: "tecnologias",
+    fixCycleValue: "~30%",
+    fixCycleLabel: "a menos no ciclo de correcção na Himersus",
+  },
+  work: {
+    title: "Trabalho",
+    lede: "APIs, infraestrutura e projectos da 42 Luanda. Cada caso mostra como o sistema foi montado.",
+    listLabel: "Índice de projectos",
+  },
+  request: {
+    title: "Este pedido",
+    caption:
+      "Segue a ida e volta entre o browser e o servidor. Podes repetir o pedido e ver quanto tempo demora no teu aparelho.",
+    total: "Tempo total",
+    again: "Fazer outro pedido",
+    sending: "A pedir…",
+    failed: "O pedido não chegou ao fim. Verifica a ligação e tenta outra vez.",
+    unavailable: "Ainda não há uma medição desta página. Faz um pedido para a veres.",
+    unmeasured: "O servidor respondeu, mas o browser não disponibilizou os tempos.",
+    noScript: "Esta animação e os seus números precisam de JavaScript, que está desligado.",
+    measured: "Os tempos são medidos pelo browser. O total inclui também a espera entre etapas.",
+    reused:
+      "A ligação já estava aberta, por isso este pedido não voltou a perder tempo com ela.",
+    stations: {
+      browser: "Browser",
+      dns: "DNS",
+      connection: "Ligação",
+      server: "Servidor",
     },
-    metricLabels: {
-      yearsExp: "Anos de Experiência",
-      companies: "Empresas",
-      hackathons: "Hackathons",
-      techs: "Tecnologias",
+    phases: {
+      dns: { name: "DNS", note: "Encontrar o endereço do site" },
+      connection: { name: "Ligação", note: "Abrir o caminho até ao servidor" },
+      server: { name: "Servidor", note: "Receber o pedido e responder" },
+      download: { name: "Transferência", note: "Trazer a página até aqui" },
+      page: { name: "Página", note: "Montar a página no browser" },
     },
-    softSkillsTitle: "Habilidades Interpessoais",
+  },
+  experience: {
+    title: "Onde trabalhei",
+    subtitle: "Dois empregadores em Luanda e a 42 em paralelo.",
+    details: "O que fiz lá",
+  },
+  projects: {
+    archiveTitle: "Todos os projectos",
+    indexTitle: "Projectos",
+    indexLede:
+      "Sistemas: infraestrutura, APIs, hackathons e o currículo da 42 Luanda.",
+    filters: {
+      all: "Todos",
+      api: "API",
+      infrastructure: "Infraestrutura",
+      hackathon: "Hackathon",
+      mobile: "Móvel",
+      curriculum: "Currículo 42",
+    },
+    filterLabel: "Filtrar projectos por tipo",
+    emptyFilter:
+      "Nada neste filtro. Tira-o, ou escolhe API, infraestrutura, hackathon, móvel ou currículo.",
+    ctaCase: "Abrir o caso",
+    ctaCode: "Ver código",
+    ctaLive: "Ver no ar",
+    stars: "estrelas no GitHub",
+    updated: "Actualizado",
+    language: "Linguagem",
+  },
+  skills: {
+    title: "Competências",
+    subtitle:
+      "O que uso para desenhar, testar e operar. Sem barras de percentagem: ou está num projecto, ou está declarada como tal.",
+    groups: {
+      work: "Trabalho",
+      curriculum: "Currículo",
+      declared: "Perfil",
+      site: "Este site",
+    },
+    groupNotes: {
+      work: "Nomeadas no trabalho na Bulir ou na Himersus.",
+      curriculum: "Usadas nos projectos da 42 Luanda, em hackathons ou em projectos pessoais.",
+      declared: "Ferramentas que conheço, sem projecto público associado.",
+      site: "Este site.",
+    },
+  },
+  path: {
+    title: "Percurso",
+    paragraphs: [
+      "Domingos Germano Franco trabalha backend em Luanda. Desde Janeiro de 2026 é Backend Developer na Bulir Technology: APIs NestJS pensadas com DDD, SOLID e Clean Architecture; PostgreSQL e MongoDB modelados para desempenho e consistência; cache em Redis para cortar latência e carga na base de dados quando há concorrência; testes de carga com k6 (stress, spike, soak, smoke) antes do deploy, em TDD e BDD; protecção contra injecção de SQL e XSS; infraestrutura AWS (EC2, S3, Lambda, API Gateway) observada com New Relic.",
+      "De Janeiro de 2023 a Janeiro de 2026 foi Full Stack Developer na Himersus, uma startup também em Luanda. Validou APIs REST em TypeScript e NestJS, à mão e em automático, com casos de borda e regressão. Os pipelines de GitLab exigiam testes de regressão e contentor Docker válido antes de cada deploy. A documentação de bugs com evidência reproduzível encurtou o ciclo de correcção em cerca de 30% e tirou retrabalho entre QA e desenvolvimento. Onde o throughput pesava, as APIs foram Fastify.",
+      "Em paralelo fez a 42 Luanda, Engenharia de Software, nível 9, de Janeiro de 2024 a Maio de 2026: aprendizagem por projectos, sem aulas. Aí estão o Inception, o WebServ, o Born2beRoot, o NetPractice e os hackathons com a RCS (monitorização de rede; motor de análise) e com a Mapazzz (saúde pública e malária). Desde Outubro de 2025 é estudante de Engenharia Informática e Comunicações na Universidade Oscar Ribas.",
+    ],
+    photoAlt: "Retrato de Domingos Germano Franco",
+    photoCaption: "Luanda",
+    curriculumTitle: "Currículo 42",
+    school42:
+      "42 Luanda — Engenharia de Software, nível 9. Janeiro 2024 — Maio 2026. Aprendizagem entre pares, por projectos.",
+    oscarRibas:
+      "Universidade Oscar Ribas — Engenharia Informática e Comunicações. Outubro 2025 — actual. Luanda.",
+    isc2Title: "Formação",
+    isc2: "ISC2 Candidate. Foco declarado: código seguro e protecção de infraestruturas críticas. Não é uma certificação concluída.",
+    languagesLabel: "Idiomas",
+    languages: "Português, nativo. Inglês, B2 técnico.",
+    linux: "O ambiente em que prefere operar é Linux.",
+    softSkillsTitle: "Como trabalho com outras pessoas",
     softSkills: [
       "Resolução de problemas sob pressão",
       "Aprendizagem autónoma e rápida",
@@ -49,77 +162,106 @@ export const pt: PortfolioContent = {
       "Atenção ao detalhe e rigor",
       "Gestão de entrega com qualidade",
     ],
+    linkedin: "LinkedIn",
   },
-
-  skills: {
-    sectionTitle: "Skills",
-    subtitle: "Tecnologias e ferramentas que uso no dia-a-dia para construir sistemas robustos.",
-    categories: {
-      languages: "Languages & Runtimes",
-      backend: "Backend Frameworks",
-      frontend: "Frontend & Mobile",
-      infrastructure: "Infrastructure & Cloud",
-      databases: "Bases de Dados",
-      devops: "DevOps & CI/CD",
-      testing: "Testing & QA",
-      architecture: "Arquitectura & Design",
-    },
-  },
-
-  experience: {
-    sectionTitle: "Experiência",
-    present: "Atual",
-  },
-
-  projects: {
-    sectionTitle: "Projectos",
-    subtitle:
-      "Selecção de projectos reais — sistemas backend, infraestrutura e hackathons com impacto directo em produção.",
-    filters: {
-      all: "Todos",
-      backend: "Backend",
-      infrastructure: "Infraestrutura",
-      hackathon: "Hackathon",
-      fullstack: "Full Stack",
-    },
-    viewOnGithub: "Ver no GitHub",
-    githubComingSoon: "GitHub em breve",
-    architectureDiagram: "Diagrama de Arquitectura",
-    imageComingSoon: "Imagem a adicionar",
-  },
-
-  architecture: {
-    sectionTitle: "Arquitectura de Software",
-    subtitle:
-      "Padrões e princípios que aplico para construir sistemas robustos, testáveis e de longo prazo.",
-  },
-
-  education: {
-    sectionTitle: "Educação & Certificações",
-    current: "Atual",
-    certifications: "Certificações",
-    languages: "Idiomas",
-    certDescriptions: {
-      isc2: "Focado no desenvolvimento de código seguro e protecção de infraestruturas críticas contra ameaças cibernéticas.",
-    },
-  },
-
   contact: {
-    sectionTitle: "Contacto",
+    title: "Contacto",
+    headline: "Tens um sistema para desenhar?",
     subtitle:
-      "Disponível para oportunidades remotas e presenciais. Não hesites em entrar em contacto.",
+      "Estou na Bulir Technology, em Luanda. Se tens uma vaga de backend, um sistema para desenhar, ou uma pergunta sobre um repositório, escreve.",
+    direct:
+      "Email · telefone · LinkedIn. O formulário abre o teu cliente de correio com a mensagem já preenchida.",
+    phoneLabel: "Telefone",
+    emailLabel: "Email",
+    location: "Luanda, Angola",
     form: {
+      ariaLabel: "Formulário de contacto",
       name: "Nome",
       email: "Email",
       message: "Mensagem",
-      submit: "Enviar Mensagem",
-      success: "Mensagem enviada com sucesso!",
+      namePlaceholder: "O teu nome",
+      emailPlaceholder: "tu@empresa.com",
+      messagePlaceholder: "A vaga, o sistema, ou o repositório sobre o qual queres falar.",
+      submit: "Enviar mensagem",
+      mailSubject: "Contacto pelo portefólio — {nome}",
+      success: "O teu cliente de correio abriu com a mensagem preenchida.",
+      successHint: "Revê o texto e carrega em enviar. Eu só a recebo depois disso.",
+      summary: "Há campos por corrigir.",
+      mailtoFailed:
+        "Não consegui abrir o cliente de correio. Escreve directamente para domingosfrancos@outlook.com.",
+      errors: {
+        nameRequired: "Falta o nome. É a primeira linha que eu leio.",
+        emailRequired: "Falta o email. Sem isto não consigo responder.",
+        emailInvalid: "Este email não serve. Usa o formato nome@dominio.com.",
+        messageRequired: "Falta a mensagem. Chega uma frase: vaga, projecto ou dúvida.",
+      },
     },
-    location: "Luanda, Angola",
   },
-
   footer: {
-    madeWith: "Desenvolvido com Next.js e Tailwind CSS",
-    rights: "Todos os direitos reservados",
+    ariaLabel: "Rodapé",
+    workTitle: "Trabalho",
+    connect: "Contacto",
+    madeWith: "Feito em Luanda, com Next.js.",
+    drawings:
+      "Os desenhos de uma só linha são inspirados nos sona, os desenhos na areia do povo Cokwe.",
+    rights: "Todos os direitos reservados.",
   },
-} satisfies PortfolioContent;
+  caseStudy: {
+    context: "Contexto",
+    problem: "Problema",
+    built: "O que foi feito",
+    constraints: "Constrangimentos",
+    diagram: "Diagrama",
+    stack: "Tecnologias",
+    result: "Resultado",
+    code: "Código",
+    next: "A seguir",
+    contactAbout: "Contacto sobre {title}",
+  },
+  notFound: {
+    codeLabel: "Erro 404",
+    title: "Esta rota não existe.",
+    body: "O endereço não corresponde a nenhuma página. Se seguiste um link antigo, o mapa mudou — os sistemas continuam na página inicial.",
+    ctaHome: "Voltar ao início",
+    ctaWork: "Ver os sistemas",
+    ctaContact: "Escrever-me",
+    metaTitle: "Página não encontrada — Domingos Germano Franco",
+    metaDescription:
+      "Este endereço não existe no portefólio de Domingos Germano Franco. Volta ao início para ver os sistemas.",
+  },
+  error: {
+    title: "Não consegui mostrar esta página.",
+    body: "Tenta outra vez. Se continuar, usa o email do contacto.",
+    retry: "Tentar outra vez",
+  },
+  command: {
+    label: "Paleta de comandos",
+    placeholder: "Ir para uma secção, um projecto ou uma acção",
+    empty: "Nada com esse nome. O contacto está aberto.",
+    groups: {
+      go: "Ir para",
+      projects: "Projectos",
+      actions: "Acções",
+      outside: "Fora do site",
+    },
+    actions: {
+      theme: "Alternar tema",
+      langPt: "Português",
+      langEn: "English",
+      copyEmail: "Copiar email",
+      copied: "Email copiado",
+      copyFailed: "Não consegui copiar o email.",
+      downloadCv: "Descarregar CV",
+    },
+  },
+  easterEgg: {
+    sudo: "Este portefólio não tem root. O acesso é o GitHub e o email.",
+  },
+  uses: {
+    title: "Ambiente",
+    lede: "Ferramentas nomeadas no trabalho, na Bulir e na Himersus, e no currículo da 42.",
+    linux: "O ambiente em que prefere operar é Linux.",
+    ctaContact: "Escrever-me",
+  },
+  mobileBar: { contact: "Contactar" },
+} satisfies Dictionary;

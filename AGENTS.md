@@ -59,7 +59,7 @@ Antes de iniciar qualquer tarefa, ler:
 
 ### Conteúdo / Copy
 - **Zero texto hardcoded** em componentes — todo copy vem de `content/pt.ts` ou `content/en.ts`
-- Fontes de verdade: `docs/profile.md` (dados pessoais), `content/projects.ts` (projectos), `content/skills.ts` (skills)
+- Fontes de verdade: `docs/profile.md` (dados pessoais), `content/studies/` (projectos), `content/skills.ts` (skills)
 
 ### Internacionalização
 - Hook `useLanguage()` para aceder ao copy — nunca aceder directamente ao objecto de conteúdo nos componentes
