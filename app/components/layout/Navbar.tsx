@@ -1,130 +1,107 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { useLanguage } from "@/app/hooks/useLanguage";
-import ThemeToggle from "@/app/components/layout/ThemeToggle";
+import { usePathname } from "next/navigation";
+import { useRef } from "react";
+import DesktopNav from "@/app/components/layout/DesktopNav";
 import LanguageToggle from "@/app/components/layout/LanguageToggle";
-import { cn } from "@/app/lib/utils";
+import MobileMenu from "@/app/components/layout/MobileMenu";
+import PaletteButton from "@/app/components/layout/PaletteButton";
+import ThemeToggle from "@/app/components/layout/ThemeToggle";
+import {
+  MOBILE_MENU_ID,
+  NAV_IDS,
+  OBSERVED_SECTIONS,
+  navIsCurrent,
+} from "@/app/components/layout/navItems";
+import { useActiveSection } from "@/app/components/layout/useActiveSection";
+import { useMobileMenu } from "@/app/components/layout/useMobileMenu";
+import { buttonClasses } from "@/app/components/ui/Button";
+import { CV_PATH, SHORT_NAME } from "@/app/lib/constants";
+import { sectionHref } from "@/app/lib/i18n/hrefs";
+import type { NavbarProps } from "@/app/types/sections";
 
-const NAV_KEYS = [
-  "about",
-  "skills",
-  "experience",
-  "projects",
-  "contact",
-] as const;
-
-export default function Navbar() {
-  const { t } = useLanguage();
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Close mobile menu on resize to desktop
-  useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth >= 768) setMenuOpen(false);
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  const navItems = NAV_KEYS.map((key) => ({
-    key,
-    label: t.nav[key],
-    href: `#${key}`,
+export default function Navbar({ lang, t, showCv, onHome, logo }: Readonly<NavbarProps>) {
+  const pathname = usePathname();
+  const onProjects = pathname.includes("/projects");
+  const active = useActiveSection(OBSERVED_SECTIONS, pathname);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const menu = useMobileMenu(toggleRef, panelRef);
+  const items = NAV_IDS.map((id) => ({
+    id,
+    label: t.nav[id],
+    href: sectionHref(lang, id, onHome),
+    current: navIsCurrent(id, active, onProjects),
   }));
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-        scrolled
-          ? "bg-[var(--bg-base)]/90 backdrop-blur-md border-b border-[var(--border)]"
-          : "bg-transparent"
-      )}
-    >
-      <nav
-        aria-label="Main navigation"
-        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
-      >
-        {/* Logo / initials */}
-        
-
-        {/* Desktop nav links */}
-        <ul className="hidden md:flex items-center gap-6" role="list">
-          {navItems.map(({ key, label, href }) => (
-            <li key={key}>
-              <a
-                href={href}
-                className={cn(
-                  "text-sm font-medium text-[var(--fg-muted)]",
-                  "hover:text-[var(--fg-base)] transition-colors duration-200",
-                  "focus-visible:outline-2 focus-visible:outline-[var(--accent)] rounded-sm"
-                )}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Controls */}
-        <div className="flex items-center gap-2">
-          <LanguageToggle />
-          <ThemeToggle />
-
-          {/* Mobile menu button */}
-          <button
-            className={cn(
-              "md:hidden flex items-center justify-center w-9 h-9",
-              "text-[var(--fg-muted)] hover:text-[var(--fg-base)] hover:bg-[var(--bg-card)]",
-              "transition-colors duration-200"
-            )}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile drawer */}
-      {menuOpen && (
-        <div
-          id="mobile-menu"
-          className={cn(
-            "md:hidden border-t border-[var(--border)]",
-            "bg-[var(--bg-base)]/95 backdrop-blur-md"
-          )}
+    <>
+      <header className="fixed inset-x-0 top-0 z-[60] border-b border-border bg-bg-base">
+        <nav
+          aria-label={t.navbar.ariaLabel}
+          className="mx-auto flex h-bar min-w-0 max-w-page items-center gap-3 px-5 lg:gap-8 lg:px-8"
         >
-          <ul className="flex flex-col px-4 py-4 gap-1" role="list">
-            {navItems.map(({ key, label, href }) => (
-              <li key={key}>
-                <a
-                  href={href}
-                  onClick={() => setMenuOpen(false)}
-                  className={cn(
-                    "block py-2.5 px-3 text-sm font-medium",
-                    "text-[var(--fg-muted)] hover:text-[var(--fg-base)] hover:bg-[var(--bg-card)]",
-                    "transition-colors duration-200"
-                  )}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </header>
+          <a
+            href={sectionHref(lang, "hero", onHome)}
+            aria-label={t.navbar.logoAriaLabel}
+            className="inline-flex min-h-11 shrink-0 items-center gap-[11px] font-display text-[1.25rem] font-medium tracking-[-0.015em] text-fg-base"
+          >
+            {logo}
+            <span className="hidden min-[30rem]:inline">{SHORT_NAME}</span>
+          </a>
+          <DesktopNav items={items} />
+          <div className="ml-auto flex shrink-0 items-center gap-1">
+            <PaletteButton label={t.navbar.search} />
+            <LanguageToggle />
+            <ThemeToggle />
+            {showCv ? (
+              <a
+                href={CV_PATH}
+                download="cv.pdf"
+                className={buttonClasses("ghost", "md", "hidden px-3 xl:inline-flex")}
+              >
+                {t.hero.cta.downloadCv}
+              </a>
+            ) : null}
+            <button
+              ref={toggleRef}
+              type="button"
+              className="inline-flex size-11 items-center justify-center rounded-full text-fg-muted transition-colors duration-color ease-standard hover:bg-bg-press hover:text-fg-base md:hidden"
+              aria-label={menu.open ? t.navbar.closeMenu : t.navbar.openMenu}
+              aria-expanded={menu.open}
+              aria-controls={MOBILE_MENU_ID}
+              onClick={menu.toggle}
+            >
+              {menu.open ? (
+                <X className="size-5" aria-hidden="true" />
+              ) : (
+                <Menu className="size-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </nav>
+        {menu.open ? (
+          <MobileMenu
+            id={MOBILE_MENU_ID}
+            label={t.navbar.ariaLabel}
+            items={items}
+            panelRef={panelRef}
+            location={t.contact.location}
+            cv={showCv ? { href: CV_PATH, label: t.hero.cta.downloadCv } : null}
+            onNavigate={() => menu.close(false)}
+          />
+        ) : null}
+      </header>
+      {menu.open ? (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label={t.navbar.closeMenu}
+          className="fixed inset-x-0 bottom-0 top-bar z-[55] bg-bg-base/80 md:hidden"
+          onClick={() => menu.close(true)}
+        />
+      ) : null}
+    </>
   );
 }

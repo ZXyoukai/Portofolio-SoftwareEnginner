@@ -1,146 +1,27 @@
-"use client";
+import SkillGroup from "@/app/components/sections/Skills/SkillGroup";
+import { evidenceForGroup } from "@/app/components/sections/Skills/skillEvidence";
+import TraceSection from "@/app/components/ui/TraceSection";
+import { getArchiveStudies } from "@/app/content/studies";
+import type { SkillsProps } from "@/app/types/sections";
 
-import { useLanguage } from "@/app/hooks/useLanguage";
-import { skillGroups } from "@/app/content/skills";
-import { SKILL_ICON_MAP } from "@/app/content/skillIcons";
-import SectionHeader from "@/app/components/ui/SectionHeader";
-import ScrollReveal from "@/app/components/ui/ScrollReveal";
-import type { Skill } from "@/app/types";
-
-// ── Row configuration ───────────────────────────────────────────────────────
-interface RowConfig {
-  skills: Skill[];
-  direction: "left" | "right";
-  duration: number;
-}
-
-const ROW_CONFIGS: Readonly<RowConfig[]> = [
-  {
-    skills: [
-      ...skillGroups[0].skills, // languages
-      ...skillGroups[1].skills, // backend
-    ],
-    direction: "left",
-    duration: 30,
-  },
-  {
-    skills: [
-      ...skillGroups[2].skills, // frontend
-      ...skillGroups[3].skills, // infrastructure
-      ...skillGroups[4].skills, // databases
-    ],
-    direction: "right",
-    duration: 42,
-  },
-  {
-    skills: [
-      ...skillGroups[5].skills, // devops
-      ...skillGroups[6].skills, // testing
-      ...skillGroups[7].skills, // architecture
-    ],
-    direction: "left",
-    duration: 36,
-  },
-];
-
-// ── SkillPill ───────────────────────────────────────────────────────────────
-
-function SkillPill({ skill }: Readonly<{ skill: Skill }>) {
-  const Icon = SKILL_ICON_MAP[skill.name];
+export default function Skills({ lang, copy, groups }: Readonly<SkillsProps>) {
+  const studies = getArchiveStudies();
 
   return (
-    <div
-      className={[
-        "inline-flex items-center gap-2.5 px-4 py-2.5",
-        "bg-[var(--bg-card)] border-l-2 border-[var(--accent)]/30",
-        "hover:border-[var(--accent)] hover:bg-[var(--bg-subtle)]",
-        "transition-colors duration-200",
-        "whitespace-nowrap select-none cursor-default",
-      ].join(" ")}
-    >
-      {Icon && (
-        <span aria-hidden="true" className="shrink-0 text-[var(--accent)] leading-none">
-          <Icon size={16} />
-        </span>
-      )}
-      <span className="text-sm font-medium text-[var(--fg-muted)]">{skill.name}</span>
-    </div>
-  );
-}
-
-// ── MarqueeRow ──────────────────────────────────────────────────────────────
-
-interface MarqueeRowProps {
-  skills: Skill[];
-  direction: "left" | "right";
-  duration: number;
-}
-
-function MarqueeRow({ skills, direction, duration }: Readonly<MarqueeRowProps>) {
-  const doubled = [...skills, ...skills];
-
-  return (
-    <div className="relative overflow-hidden group py-1" aria-hidden="true">
-      {/* Left fade mask */}
-      <div
-        className="absolute inset-y-0 left-0 w-16 sm:w-28 z-10 pointer-events-none
-          bg-gradient-to-r from-[var(--bg-base)] to-transparent"
-      />
-      {/* Right fade mask */}
-      <div
-        className="absolute inset-y-0 right-0 w-16 sm:w-28 z-10 pointer-events-none
-          bg-gradient-to-l from-[var(--bg-base)] to-transparent"
-      />
-
-      {/* Scrolling strip */}
-      <div
-        className="marquee-strip flex items-center gap-3 w-max
-          group-hover:[animation-play-state:paused]"
-        style={{
-          animation: `marquee-${direction} ${duration}s linear infinite`,
-        }}
-      >
-        {doubled.map((skill, i) => (
-          <SkillPill key={`${skill.name}-${i}`} skill={skill} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ── Section ─────────────────────────────────────────────────────────────────
-
-export default function Skills() {
-  const { t } = useLanguage();
-
-  return (
-    <section
-      id="skills"
-      aria-label={t.skills.sectionTitle}
-      className="py-24 overflow-hidden"
-    >
-      {/* Header */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
-          <SectionHeader
-            title={t.skills.sectionTitle}
-            subtitle={t.skills.subtitle}
+    <TraceSection id="skills" titled label={copy.title}>
+      <p className="measure -mt-6 text-lg text-pretty text-fg-muted">{copy.subtitle}</p>
+      <div className="mt-10 flex flex-col">
+        {groups.map((group) => (
+          <SkillGroup
+            key={group.id}
+            headingId={`skills-${group.id}`}
+            title={copy.groups[group.id]}
+            note={copy.groupNotes[group.id]}
+            chips={evidenceForGroup(group, studies, lang)}
+            as="h3"
           />
-        </ScrollReveal>
-      </div>
-
-      {/* Three marquee rows — staggered fade-in as section enters viewport */}
-      <div className="flex flex-col gap-4">
-        {ROW_CONFIGS.map((row, i) => (
-          <ScrollReveal key={i} delay={i * 110} direction="fade">
-            <MarqueeRow
-              skills={row.skills}
-              direction={row.direction}
-              duration={row.duration}
-            />
-          </ScrollReveal>
         ))}
       </div>
-    </section>
+    </TraceSection>
   );
 }

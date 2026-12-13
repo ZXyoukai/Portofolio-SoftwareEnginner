@@ -1,29 +1,31 @@
 "use client";
 
-import { Sun, Moon } from "lucide-react";
-import { useTheme } from "@/app/hooks/useTheme";
-import { cn } from "@/app/lib/utils";
+import { Moon, Sun } from "lucide-react";
+import { useRef } from "react";
+import { toggleThemeWithTransition } from "@/app/components/layout/themeTransition";
+import { useTheme } from "@/app/components/providers/ThemeProvider";
+import { useLanguage } from "@/app/lib/i18n/LanguageProvider";
 
 export default function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
+  const { applyTheme } = useTheme();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const onClick = () => {
+    const origin = buttonRef.current?.getBoundingClientRect() ?? null;
+    toggleThemeWithTransition(applyTheme, origin);
+  };
 
   return (
     <button
-      onClick={toggleTheme}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      className={cn(
-        "flex items-center justify-center w-9 h-9",
-        "text-[var(--fg-muted)] hover:text-[var(--fg-base)]",
-        "hover:bg-[var(--bg-card)]",
-        "transition-colors duration-200",
-        "focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
-      )}
+      ref={buttonRef}
+      type="button"
+      aria-label={t.themeToggle.label}
+      onClick={onClick}
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors duration-color ease-standard hover:bg-bg-press hover:text-fg-base active:text-signal"
     >
-      {theme === "dark" ? (
-        <Sun size={18} aria-hidden="true" />
-      ) : (
-        <Moon size={18} aria-hidden="true" />
-      )}
+      <Sun className="hidden size-[18px] dark:inline" aria-hidden="true" />
+      <Moon className="inline size-[18px] dark:hidden" aria-hidden="true" />
     </button>
   );
 }
